@@ -1,16 +1,36 @@
 # Fieldnotes AI · DogDogHome
 
-A bilingual engineering notebook and four small, reproducible projects. No account, browser API key or hosted model is required for the demos.
+[**Try Scout ↗**](https://23.95.192.150/scout/) · [个人博客](https://23.95.192.150/) · [System design](scout/README.md) · [Evaluation data](public/scout/scout-replay/)
+
+Scout is a bilingual research agent with two rounds of live search, a local multilingual vector database and claim-level review. Run it on the public site without providing a key. The initial view is a replay. Submit a new question to watch a live run.
+
+**核心项目**　Scout 先检索网页与论文，找出证据空缺，再重新规划查询。点开每条引用可以检查来源，追问时可复用上一轮向量索引。调研报告可以交给 Relay 规划下一步行动，人工审批后再导出。
+
+![Scout desktop with a recorded hybrid retrieval study, supporting sources and query controls](docs/scout.png)
+
+### Engineering evidence
+
+| What to inspect | Implementation |
+| --- | --- |
+| State transitions and model budget | [Planner, reflection, synthesis and review](scout/research.py) |
+| Local vector search | [Multilingual E5, sqlite-vec, BM25 and RRF](scout/retrieval.py) |
+| Streaming, isolation and spend limits | [FastAPI service](scout/server.py) |
+| Reproducibility | [32 retrieval queries](scout/benchmark.py) and [six live runs](scout/live_eval.py) |
+| Failure handling | [Source and review tests](scout/test_research.py) and [HTTP tests](scout/test_api.py) |
+
+The hybrid ranker did **not** beat dense retrieval on this small fixture. Dense placed the intended passage first on 25 of 32 questions, hybrid on 24. Both placed it in the top three 27 times. See [limitations and next experiments](scout/README.md#evaluation-records).
 
 ## Run locally
 
-Use Node 22+ and Python 3.11+. From the repository root run `python -m http.server 8000 --directory public` and open http://localhost:8000. Switch languages in the header. Edit public/content.mjs to add writing. Only public/ belongs on the web server.
+For the full stack follow [Scout setup](scout/README.md#reproduce-on-linux). For a static preview with example replays, run `python -m http.server 8000 --directory public` and open http://localhost:8000. Live requests need the backend. Only public/ belongs in the web root. Switch languages in the header. Edit public/content.mjs to add writing.
 
-## Relay / Scout
+Use Node 22+ for the JS tests. For optional browser smoke tests install playwright-core locally, set CHROME_PATH to your browser executable and run `node acceptance.cjs`. It targets the published site unless SITE_URL is set. The optional --live flag spends demo quota.
+
+## Relay and offline tools
 
 Run `node agents/mcp.mjs` to serve both tools over stdio using a minimal [MCP tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) implementation. Point a local client at Node with the absolute script path as its argument. The exposed tools are plan_task and search_notes. They accept one string parameter named query (1–180 characters). Neither can modify external state.
 
-[Relay task planner](public/agents.mjs) converts a request into an approval state. [Scout evidence retrieval](public/agents.mjs) ranks six attributed bilingual notes using inverse document frequency. No external actions are wired up. The website runs deterministic previews, not an LLM.
+[Relay](public/relay.mjs) turns a task or Scout findings into an editable plan via DeepSeek. It never sends email or performs external actions. The original deterministic tools in [agents.mjs](public/agents.mjs) remain available via CLI and MCP. They are independent of the live backend.
 
 ```sh
 node agents/run.mjs assistant "Research MCP and email the team"

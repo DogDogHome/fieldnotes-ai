@@ -1,0 +1,154 @@
+{
+  "question": "RAG 系统里，混合检索能改善哪些问题？有哪些评测证据和局限？",
+  "events": [
+    {
+      "stage": "plan",
+      "focus": "混合检索在 RAG 中主要缓解纯向量检索对精确术语、稀有实体和关键词匹配的召回不足，并提升排序鲁棒性，但需权衡延迟、调参成本与评测基准偏差。",
+      "query": "hybrid retrieval RAG BM25 dense retrieval evaluation benchmark limitations",
+      "academic": "hybrid retrieval RAG BM25 dense retrieval evaluation benchmark limitations"
+    },
+    {
+      "stage": "search",
+      "providers": {
+        "DeepSeek Web": 6,
+        "OpenAlex": 4
+      },
+      "count": 30
+    },
+    {
+      "stage": "reflect",
+      "gap": "现有证据多来自单一领域或小规模查询集，缺少跨领域、跨语言、含端到端生成质量与延迟/成本权衡的系统性对照，尤其缺少混合检索在何时反而劣于单一检索的反例与消融证据。",
+      "query": "hybrid retrieval RAG 反例 何时不如 单一检索 消融 跨领域 延迟 成本 2025 2026",
+      "academic": "hybrid retrieval RAG ablation negative results cross-domain multilingual end-to-end generation l"
+    },
+    {
+      "stage": "rank",
+      "providers": {
+        "DeepSeek Web": 6,
+        "OpenAlex": 4
+      },
+      "count": 60
+    },
+    {
+      "stage": "draft",
+      "accepted": 5,
+      "proposed": 5
+    }
+  ],
+  "report": {
+    "claims": [
+      {
+        "text": "在健康保险推荐场景中，混合检索（Hybrid-RAG）在 LLM-as-Judge 评测的三项指标上均高于纯 BM25-RAG：相关性 4.092 对 3.476、事实性 2.721 对 2.117、完整性 2.872 对 2.078，说明融合词法精确匹配与语义相似度可同时改善检索相关性与生成质量。",
+        "refs": [
+          2
+        ]
+      },
+      {
+        "text": "混合检索的收益并非无条件：有评测发现 BM25 与密集检索的朴素融合反而低于纯密集检索，原因可能是低精度的 BM25 候选在排序融合中挤掉了更强的密集检索结果，从而拉低 MRR@5、nDCG@5 等对排序敏感指标；最优的词法/语义配比可能取决于评测查询的词法特异性，且该研究未报告延迟。",
+        "refs": [
+          2,
+          7
+        ]
+      },
+      {
+        "text": "混合检索被用于多个垂直领域以提升检索与推理效果，例如结合 BM25、SentenceTransformer 与 RRF 提升设计领域问答的检索与排序，以及从法规文本生成答案；在 NQ 零样本设置下，融合 BM25、DPR 与稀疏编码器的混合方案 EM 达 42.63%，且稀疏编码器在超大文档集下延迟更低、效率更高。",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "text": "混合检索的代价与风险包括计算成本较高、易引入噪声，需要在召回率与精度之间权衡，关键在于任务特定的权重优化；理论上它能降低信息遗漏并增强生成一致性，但冗余信息带来的噪声问题仍需解决。",
+        "refs": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "摘要 大语言模型(Large Language Models, LLMs)凭借出色的生成能力，已成为自然语言处理领域的核心技术。",
+        "url": "http://cjc.ict.ac.cn/online/onlinepaper/008_yl-2026227145132.pdf",
+        "text": "lendedRAG融合BM25、 在于借鉴语境效应增强推理，优势在于减少信息遗 DPR与稀疏编码器检索，在NQ零样本设置下EM 漏，但计…",
+        "provider": "DeepSeek Web",
+        "dense": 1,
+        "lexical": 2
+      },
+      {
+        "title": "Personalized Health Insurance Recommendation with Retrieval-Augmented Generation: A Study of Lexical",
+        "url": "https://dl.acm.org/doi/10.1145/3816713.3818802",
+        "text": "Mode | Relevance | Factuality | Completeness BM25-RAG | 3.476 | 2.11…",
+        "provider": "DeepSeek Web",
+        "dense": 7,
+        "lexical": 8
+      },
+      {
+        "title": "BM25 and Dense Retrieval Are Complementary for Portuguese Clinical Text: An Empirical Study of Hybri",
+        "url": "https://doi.org/10.21203/rs.3.rs-10757954/v1",
+        "text": "How should retrieval-augmented generation (RAG) systems be configure…",
+        "provider": "OpenAlex",
+        "dense": 8,
+        "lexical": 12
+      },
+      {
+        "title": "2604/2604.01733.md · huggingchat/papers-content - We sample 100 failure cases and categorize them us",
+        "url": "https://huggingface.co/buckets/huggingchat/papers-content/tree/2604/2604.01733.md?code=true",
+        "text": "This two-stage pipeline (broad recall via hybrid fusion, then precis…",
+        "provider": "DeepSeek Web",
+        "dense": 4,
+        "lexical": 25
+      },
+      {
+        "title": "When Retrieval Hurts: A Critical Analysis of RAG in Medical Question Answering",
+        "url": "https://dl.acm.org/doi/full/10.1145/3797161.3797211?expand=all&ContribAuthorRaw=Li%2C+Zihan&af=R&sortBy=relevancy&mi=tqel87&content=standard&target=default",
+        "text": "rk@163.com , Dongjun Liu Xinxin Zheng Jilin International Studies Un…",
+        "provider": "DeepSeek Web",
+        "dense": 3,
+        "lexical": 29
+      },
+      {
+        "title": "Framework for Evaluation of Retrieval-Augmented Generation (RAG) Pipelines",
+        "url": "https://openalex.org/W7225846191",
+        "text": "matching, paraphrase, crossdocument reasoning, and negative queries,…",
+        "provider": "OpenAlex",
+        "dense": 6,
+        "lexical": 20
+      },
+      {
+        "title": "6.2 The Multi- Query Precision ParadoxMulti- Query Expansion's poor contextual precision (0.671) app",
+        "url": "https://zenodo.org/records/19774692/files/Bal_Puhan_RAG_Retrieval_Benchmarking_Paper.pdf?download=1",
+        "text": "6.3 Hybrid Search and the Limits of Naive FusionHybrid BM25 + Dense …",
+        "provider": "DeepSeek Web",
+        "dense": 10,
+        "lexical": 15
+      },
+      {
+        "title": "Article Received 15 January 2026,",
+        "url": "https://zenodo.org/records/18293414/files/Evaluating%20Classical%20and%20Hybrid%20Information%20Retrieval%20Models%20for%20Benchmark%20Text%20Collections.pdf?download=1",
+        "text": "Article Received 15 January 2026, # Evaluating Classical and Hybrid …",
+        "provider": "DeepSeek Web",
+        "dense": 30,
+        "lexical": 6
+      },
+      {
+        "title": "persian-rag: A Persian-First Retrieval-Augmented Generation Toolkit — Normalization, Hybrid Retrieva",
+        "url": "https://doi.org/10.5281/zenodo.23923534",
+        "text": "anguage-specific processing stages. The package provides configurabl…",
+        "provider": "OpenAlex",
+        "dense": 40,
+        "lexical": 5
+      }
+    ],
+    "status": "complete",
+    "limits": "现有证据多为特定语料与特定指标下的结果，缺乏统一的跨领域、跨语言对照；部分研究未报告延迟或成本，且混合检索在部分评测中反而劣于纯密集检索，说明其收益依赖查询词法特异性、融合权重与排序策略，尚无法给出普适的最优配置。",
+    "metrics": {
+      "model": "deepseek-flash",
+      "calls": 4,
+      "tokens": 4529,
+      "searches": 2,
+      "proposed": 5,
+      "retained": 4,
+      "chunks": 60,
+      "domains": 6,
+      "elapsed": 15.0
+    }
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scout · Research Agent — DogDogHome</title>
+    <link rel="icon" href="../dog.svg" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="../" class="logo"><img src="../dog.svg" alt="" />DogDogHome</a
+        ><span class="slash">/</span><b>Scout</b>
+        <div class="spacer"></div>
+        <button id="lang">EN</button
+        ><a
+          class="repo"
+          href="https://github.com/DogDogHome/fieldnotes-ai/tree/main/scout"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <div class="eyebrow"><i></i> SCOUT &nbsp; / &nbsp; RESEARCH AGENT</div>
+        <h1 id="heading">调研工作台</h1>
+        <p id="intro"></p>
+        <svg aria-hidden="true" viewBox="-120 -100 240 200" id="orb"></svg>
+      </div>
+      <form>
+        <textarea
+          maxlength="240"
+          minlength="5"
+          rows="2"
+          required
+          aria-label="Research question"
+        ></textarea>
+        <div class="bar">
+          <span class="chip">DeepSeek Flash</span><span id="mode"></span>
+          <div class="spacer"></div>
+          <small id="counter">0 / 240</small><button type="submit" class="action"></button>
+        </div>
+      </form>
+      <div id="suggestions"></div>
+      <div class="notice" id="privacy"></div>
+      <div id="message" role="status"></div>
+      <div id="workspace">
+        <article>
+          <div class="bar">
+            <small id="stamp"></small>
+            <div class="spacer"></div>
+            <button id="download">↓ Markdown</button>
+          </div>
+          <h2 id="question"></h2>
+          <div id="report"></div>
+          <div id="stats"></div>
+        </article>
+        <aside>
+          <nav>
+            <button data-tab="sources"></button><button data-tab="trace"></button
+            ><button data-tab="eval"></button>
+          </nav>
+          <div id="sources" class="pane"></div>
+          <div id="trace" class="pane" hidden></div>
+          <div id="eval" class="pane" hidden></div>
+        </aside>
+      </div>
+      <footer class="bar">
+        <a id="back" href="../#work"></a>
+        <div class="spacer"></div>
+        <a href="https://github.com/DogDogHome/fieldnotes-ai/tree/main/scout">Scout / Python ↗</a>
+      </footer>
+    </main>
+    <script type="module" src="studio.mjs"></script>
+  </body>
+</html>

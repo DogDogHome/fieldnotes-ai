@@ -3,4 +3,13 @@ node_modules/
 __pycache__/
 .venv/
 .env
+*.env
+*.sqlite*
+*.db
+scout/model/
+scout/data/
+scout/sample-*.json
+*.pem
+*.key
+*.log
 *.tgz

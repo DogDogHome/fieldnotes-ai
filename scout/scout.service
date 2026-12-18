@@ -1,0 +1,34 @@
+[Unit]
+Description=Scout research API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scout
+Group=scout
+WorkingDirectory=/opt/scout/scout
+EnvironmentFile=/etc/scout.env
+Environment=MODEL_DIR=/opt/scout/model SCOUT_DATA=/var/lib/scout/data SCOUT_PER_IP=4 SCOUT_PER_DAY=30
+Environment=OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/scout/venv/bin/uvicorn server:app --host 127.0.0.1 --port 8723 --workers 1 --no-proxy-headers --no-access-log
+Restart=on-failure
+RestartSec=4
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/scout
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+UMask=0077
+MemoryMax=900M
+TasksMax=48
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
