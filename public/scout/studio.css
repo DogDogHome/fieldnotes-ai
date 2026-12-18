@@ -505,3 +505,42 @@ footer {
 .step code + code {
   margin-top: 5px;
 }
+.shortcuts {
+  display: none;
+}
+.regression {
+  background: #fff6ed;
+}
+.regression b {
+  color: #924516;
+}
+.switches {
+  display: flex;
+  margin: 13px 18px 0;
+  border-radius: 8px;
+  background: #edf1f9;
+  padding: 4px;
+}
+.switches button {
+  flex: 1;
+  font-size: 13px;
+  padding: 6px 0;
+  border-radius: 5px;
+}
+.switches button[aria-pressed='true'] {
+  background: white;
+  color: var(--blue);
+  box-shadow: 0 2px 4px #1f33571a;
+}
+@media (max-width: 840px) {
+  .shortcuts {
+    display: flex;
+    gap: 20px;
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--blue);
+  }
+  aside {
+    scroll-margin-top: 12px;
+  }
+}

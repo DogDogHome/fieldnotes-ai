@@ -1,6 +1,6 @@
 # Fieldnotes AI · DogDogHome
 
-[**Try Scout ↗**](https://23.95.192.150/scout/) · [个人博客](https://23.95.192.150/) · [System design](scout/README.md) · [Evaluation data](public/scout/scout-replay/)
+[**Try Scout ↗**](https://23.95.192.150/scout/) · [中文项目说明](scout/README.zh-CN.md) · [个人博客](https://23.95.192.150/) · [System design](scout/README.md) · [Evaluation data](public/scout/scout-replay/)
 
 Scout is a bilingual research agent with two rounds of live search, a local multilingual vector database and claim-level review. Run it on the public site without providing a key. The initial view is a replay. Submit a new question to watch a live run.
 

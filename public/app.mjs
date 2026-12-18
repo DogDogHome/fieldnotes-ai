@@ -70,7 +70,7 @@ function cards() {
     .map((p, i) =>
       filter && filter !== 1 + Number(i > 1)
         ? ''
-        : `<a class="card" href="${i === 1 ? './scout/' : '#project-' + i}"><div class="cover v${i}"><span class="num">0${i + 1} / ${i < 2 ? 'AGENT' : 'CV'}</span>${cover(i)}</div><div class="info"><div class="title"><span class="arrow">↗</span>${p[en]}</div><p>${p[2 + en]}</p>${p[4]
+        : `<a class="card" href="${i === 1 ? './scout/' : '#project-' + i}"><div class="cover v${i}"><span class="num">0${[2, 1, 3, 4][i]} / ${i < 2 ? 'AGENT' : 'CV'}</span>${cover(i)}</div><div class="info"><div class="title"><span class="arrow">↗</span>${p[en]}</div><p>${p[2 + en]}</p>${p[4]
             .split('|')
             .map((k) => '<span class="tag">' + k + '</span>')
             .join('')}</div></a>`,
@@ -106,7 +106,7 @@ async function route() {
   }
   $('#detail').innerHTML =
     '<small>' +
-    (post ? p[2] + ' · 2026.12.18' : 'PROJECT / 0' + (i + 1)) +
+    (post ? p[2] + ' · 2026.12.18' : 'PROJECT / 0' + [2, 1, 3, 4][i]) +
     '</small><h2>' +
     p[en] +
     '</h2>'

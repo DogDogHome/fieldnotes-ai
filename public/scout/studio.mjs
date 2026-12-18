@@ -69,6 +69,10 @@ function showSource(id) {
   const row = $('.source.active')
   if (row) row.scrollIntoView({ block: 'nearest' })
 }
+function inspectTab(name) {
+  tab(name)
+  $('aside').scrollIntoView({ block: 'start' })
+}
 function sources(docs) {
   const pane = $('#sources')
   pane.replaceChildren()
@@ -147,6 +151,13 @@ function finish(r, cached = false) {
       : t('在线调研 · 已完成', 'LIVE · FINISHED')
   $('#question').textContent = question
   $('#report').replaceChildren()
+  const shortcuts = el('div', undefined, 'shortcuts')
+  for (const name of ['trace', 'eval']) {
+    const jump = el('button', tabs[name] + ' ↗')
+    jump.onclick = () => inspectTab(name)
+    shortcuts.append(jump)
+  }
+  $('#report').append(shortcuts)
   if (r.handle) {
     const ask = el('button', t('↳ 基于这份证据继续追问', '↳ Follow up on this evidence'), 'follow')
     ask.onclick = () => {
@@ -301,7 +312,11 @@ const progress = {
 }
 $('form').onsubmit = async (e) => {
   e.preventDefault()
-  if (active || input.value.trim().length < 5) return
+  if (active) return
+  if (input.value.trim().length < 5) {
+    $('#message').textContent = t('请至少输入 5 个字符。', 'Please enter at least 5 characters.')
+    return
+  }
   active = true
   sample = false
   question = input.value.trim()
@@ -324,7 +339,7 @@ $('form').onsubmit = async (e) => {
         'X-Scout': '1',
         'X-Scout-Session': sessionStorage.scoutSession,
       },
-      body: JSON.stringify({ question, language, parent }),
+      body: JSON.stringify({ question: question.replace(/\s+/g, ' '), language, parent }),
       signal: AbortSignal.timeout(125000),
     })
     if (!res.ok) throw Error(String(res.status))
@@ -389,30 +404,71 @@ async function benchmark() {
       'metric',
     ),
   )
-  for (const [k, v] of Object.entries(d.summary)) {
-    const m = el('div', undefined, 'metric'),
-      bar = el('meter')
-    bar.min = 0
-    bar.max = 1
-    bar.value = v.hit1
-    m.append(
-      el('strong', (v.hit1 * 100).toFixed(1) + '%'),
-      el('b', { lexical: 'BM25', dense: 'E5', hybrid: 'E5 + BM25 / RRF' }[k] + ' · Hit@1'),
-      bar,
-      el('small', 'Hit@3 ' + (v.hit3 * 100).toFixed(1) + '%  /  MRR ' + v.mrr.toFixed(3)),
-    )
-    pane.append(m)
-  }
+  const switches = el('div', undefined, 'switches')
+  const scores = el('div')
   const detail = el('details', undefined, 'metric')
-  detail.append(el('summary', t('查看逐题排名', 'Inspect all rankings')))
-  for (const r of d.rows) {
-    detail.append(
-      el('p', r.query),
+  pane.append(switches, scores)
+  function compare(lang) {
+    const subset = d.rows.filter((r) => !lang || r.lang === lang)
+    scores.replaceChildren()
+    for (const btn of switches.children) btn.setAttribute('aria-pressed', String(lang === btn.value))
+    for (const k of Object.keys(d.summary)) {
+      const ranks = subset.map((r) => r[k] ?? Infinity)
+      const v = {
+        hit1: ranks.filter((n) => n === 1).length / ranks.length,
+        hit3: ranks.filter((n) => n <= 3).length / ranks.length,
+        mrr: ranks.reduce((acc, n) => acc + 1 / n, 0) / ranks.length,
+      }
+      const m = el('div', undefined, 'metric'),
+        bar = el('meter')
+      bar.min = 0
+      bar.max = 1
+      bar.value = v.hit1
+      m.append(
+        el('strong', (v.hit1 * 100).toFixed(1) + '%'),
+        el('b', { lexical: 'BM25', dense: 'E5', hybrid: 'E5 + BM25 / RRF' }[k] + ' · Hit@1'),
+        bar,
+        el('small', 'Hit@3 ' + (v.hit3 * 100).toFixed(1) + '%  /  MRR ' + v.mrr.toFixed(3)),
+      )
+      scores.append(m)
+    }
+    detail.replaceChildren(el('summary', t('查看逐题排名', 'Inspect rankings') + ' · ' + subset.length))
+    for (const r of subset)
+      detail.append(
+        el('p', r.query),
+        el(
+          'small',
+          r.target + ' · BM25 ' + (r.lexical || '–') + ' / E5 ' + r.dense + ' / RRF ' + r.hybrid,
+        ),
+      )
+  }
+  for (const [key, label] of [
+    ['', t('全部', 'All')],
+    ['zh', t('中文提问', 'Chinese')],
+    ['en', t('英文提问', 'English')],
+  ]) {
+    const b = el('button', label)
+    b.value = key
+    b.onclick = () => compare(key)
+    switches.append(b)
+  }
+  compare('')
+  const lost = d.rows.find((row) => row.dense === 1 && row.hybrid > 1)
+  if (lost) {
+    const miss = el('div', undefined, 'metric regression')
+    miss.append(
+      el('b', t('错例 · 第一名掉到了第三名', 'One miss · from first to third')),
+      el('p', lost.query),
+      el('small', lost.target + '   /   BM25 —   ·   E5 #' + lost.dense + '   ·   RRF #' + lost.hybrid),
       el(
-        'small',
-        r.target + ' · BM25 ' + (r.lexical || '–') + ' / E5 ' + r.dense + ' / RRF ' + r.hybrid,
+        'p',
+        t(
+          'BM25 没有命中目标文档。两路都入榜的候选在融合后超越了向量第一名。',
+          'BM25 did not retrieve the target. Candidates present on both lists overtook the top dense match after fusion.',
+        ),
       ),
     )
+    pane.append(miss)
   }
   pane.append(detail)
   const live = await fetch('scout-replay/live-eval.json').then((r) => r.json())
@@ -441,11 +497,28 @@ async function benchmark() {
       ),
     ),
   )
+  const cases = el('details')
+  cases.append(el('summary', t('展开六次运行数据', 'Inspect all six runs')))
   for (const r of rows)
-    panel.append(
+    cases.append(
       el('p', r.query),
-      el('small', r.status + (r.elapsed ? ' · ' + r.elapsed + 's · ' + r.tokens + ' tokens' : '')),
+      el(
+        'small',
+        r.status +
+          (r.elapsed
+            ? ' · ' +
+              r.elapsed +
+              's · ' +
+              r.tokens +
+              ' tokens · ' +
+              r.retained +
+              '/' +
+              r.proposed +
+              t(' 条保留', ' kept')
+            : ''),
+      ),
     )
+  panel.append(cases)
   pane.prepend(panel)
 }
 $('#heading').textContent = t('调研工作台', 'Research desk')

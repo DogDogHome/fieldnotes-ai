@@ -1,6 +1,6 @@
 # Scout · 检索、追问与证据复核
 
-[Live research desk](https://23.95.192.150/scout/) · [Replays and metrics](../public/scout/scout-replay/) · [Implementation](research.py)
+[Live research desk](https://23.95.192.150/scout/) · [中文说明](README.zh-CN.md) · [Replays and metrics](../public/scout/scout-replay/) · [Implementation](research.py)
 
 Scout is a bounded bilingual research agent. The first query comes from a planner. A second model call reads the five leading excerpts and asks what evidence is missing. The second search must differ from the first. A writer sees only the shortlisted documents. A separate reviewer call sees each proposed finding and its cited excerpts, not the entire collection.
 
