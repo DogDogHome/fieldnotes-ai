@@ -1,0 +1,73 @@
+{
+  "catalog": {
+    "raw": 42,
+    "kept": 36,
+    "missing": 2,
+    "duplicates": 2,
+    "conflict_rows": 2,
+    "n": 9,
+    "correct": 9,
+    "train": 27,
+    "examples": [
+      {
+        "title": "麦冬条目名称",
+        "expected": "catalog",
+        "predicted": "catalog"
+      },
+      {
+        "title": "麦冬图像采集",
+        "expected": "photo",
+        "predicted": "photo"
+      },
+      {
+        "title": "麦冬参考文献",
+        "expected": "source",
+        "predicted": "source"
+      },
+      {
+        "title": "薄荷名称索引",
+        "expected": "catalog",
+        "predicted": "catalog"
+      },
+      {
+        "title": "薄荷标本图像",
+        "expected": "photo",
+        "predicted": "photo"
+      },
+      {
+        "title": "薄荷出处页码",
+        "expected": "source",
+        "predicted": "source"
+      },
+      {
+        "title": "菊花目录条目",
+        "expected": "catalog",
+        "predicted": "catalog"
+      },
+      {
+        "title": "菊花采集照片",
+        "expected": "photo",
+        "predicted": "photo"
+      },
+      {
+        "title": "菊花文献页码",
+        "expected": "source",
+        "predicted": "source"
+      }
+    ]
+  },
+  "paired": {
+    "n": 360,
+    "image": 303,
+    "aligned": {
+      "text": 302,
+      "fusion": 331,
+      "mismatched": 0
+    },
+    "offset": {
+      "text": 40,
+      "fusion": 237,
+      "mismatched": 360
+    }
+  }
+}

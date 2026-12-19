@@ -95,9 +95,15 @@ function render() {
  <main><div class="hero"><div>
  <div class="status"><i></i>${t('正在寻找 Agent 工程师机会', 'Open to agent engineering roles')}</div>
  <h1><span>${t('你好，我是', 'Hello, I’m')}</span>Mr Yak<em>.</em></h1>
- <p class="intro">${t('我做 AI 调研助手和工业视觉实验。最近在研究一个问题：让模型根据错题修改提示词，能比随机挑选规则做得更好吗？', 'I build research agents and industrial vision experiments. Can an agent learn from its mistakes and beat random prompt search?')}</p>
- <div class="actions"><a class="primary" href="./rsi/">${t('查看自改进实验', 'Explore Prompt Lab')} <b>↗</b></a><a class="textlink" href="./learn/">${t('从分类到 Agent · 七节课', 'From classifiers to agents')} →</a></div></div>
+ <p class="intro">${t('硕士期间，我做中药材识别和 MRI 图像分类。做过电商后，我常拿一个问题测试模型：引用的规格表没错，但说的是同一款商品吗？现在我做检索、证据核验和 Agent 评估。', 'I studied medicinal material recognition and MRI classification. E-commerce gave me a new question. What if the evidence is accurate but describes a different product? I build and evaluate research agents.')}</p>
+ <div class="actions"><a class="primary" href="./rsi/">${t('查看自改进实验', 'Explore Prompt Lab')} <b>↗</b></a><a class="textlink" href="./learn/">${t('我的经历与十节实验', 'Timeline and 10 labs')} →</a></div></div>
  <figure class="figure"><canvas width="540" height="404" aria-label="Interactive 3D trefoil"></canvas><figcaption class="caption"><span><b>FIG. 01</b> / TREFOIL</span><span>↔ ${t('拖动旋转', 'DRAG TO ROTATE')}</span></figcaption></figure></div>
+ <section id="path"><div class="section"><h2>${t('学习与实践','My path')}</h2><a class="textlink" href="./learn/#recent">${t('近期经历','Recent work')} →</a></div>
+ ${[
+ ['2022–2024','catalog',t('硕士研究 / 中医药数据清洗、中药材识别与 MRI 分类','Graduate study / Data cleaning, medicinal materials and MRI')],
+ ['2025','listing',t('电商经历 / 开始学习大模型与 LangChain','E-commerce / Studying LLMs and LangChain')],
+ ['2026','graph',t('Agent 工程 / 检索、证据复核与提示词评估','Agent engineering / Retrieval, review and prompt evaluation')]
+ ].map(([date,id,label])=>`<a class="row" href="./learn/#${id}"><small>${date}</small><span>${label}</span><b class="meta">${t('2026 复现','2026 lab')}</b>↗</a>`).join('')}</section>
  <section id="work"><div class="section">${title(catalog.length, '精选项目', 'Selected work')}<div class="filters"></div></div><div class="grid"></div></section>
  <section id="notes"><div class="section">${title(posts.length, '工程笔记', 'Engineering notes')}${link(repo, 'Source')}</div>
  ${posts

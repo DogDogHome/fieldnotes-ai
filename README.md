@@ -4,7 +4,13 @@
 
 ## From classifiers to agents
 
-[Seven interactive lessons · 双语学习路线](https://mryakbuilds.github.io/fieldnotes-ai/learn/) · [Reproduce locally](labs/)
+[Ten interactive lessons · 双语学习路线](https://mryakbuilds.github.io/fieldnotes-ai/learn/) · [Reproduce locally](labs/)
+
+[2022–24 graduate study](https://mryakbuilds.github.io/fieldnotes-ai/learn/) · [June 2025 to present](https://mryakbuilds.github.io/fieldnotes-ai/learn/#recent)
+
+I studied traditional Chinese medicine datasets, medicinal material images and MRI classification. After working in e-commerce, I began exploring language models and LangChain in 2025. These December 2026 labs reconstruct specific questions from that path.
+
+[Clean duplicate records](labs/alignment.py), [check SKU and market evidence](labs/listings.py) or [shift text annotations by a row](https://mryakbuilds.github.io/fieldnotes-ai/learn/#pair). The latter drops fusion from 331 to 237 correct out of 360. The input is a digits proxy, with no medical images.
 
 Reverse a route, shift a digit, separate synthetic subjects and test a Transformer with and without position signals. Send the resulting metrics through LangChain and a LangGraph review workflow. These are December 2026 reproductions of study topics.
 

@@ -8,6 +8,22 @@ runs = json.loads((root / "review.json").read_text())
 
 
 class Replay(unittest.TestCase):
+    def test_alignment(self):
+        study = json.loads((root / "alignment.json").read_text(encoding="utf-8"))
+        c = study["catalog"]
+        self.assertEqual(c["raw"], sum(c[k] for k in ("kept","missing","duplicates","conflict_rows")))
+        self.assertEqual(c["kept"], c["train"] + c["n"])
+        self.assertEqual(c["correct"], sum(r["predicted"] == r["expected"] for r in c["examples"]))
+        a = study["paired"]
+        self.assertEqual(a["aligned"]["mismatched"], 0)
+        self.assertEqual(a["offset"]["mismatched"], a["n"])
+        self.assertGreater(a["aligned"]["fusion"], a["offset"]["fusion"])
+
+    def test_listings(self):
+        rows = json.loads((root / "listings.json").read_text())
+        self.assertEqual([r["status"] for r in rows], ["match","conflict","conflict","match","review","review"])
+        self.assertEqual([r["sources"] for r in rows], [["A1"],["A2"],["A2"],["C1"],[],[]])
+
     def test_routes(self):
         r = data["route"]
         rows = {x["route"]: x for x in r["examples"]}
