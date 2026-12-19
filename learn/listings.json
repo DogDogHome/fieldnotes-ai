@@ -1,0 +1,76 @@
+[
+  {
+    "claim": [
+      "BOX-S",
+      "CN",
+      "2025-06-30",
+      12
+    ],
+    "sources": [
+      "A1"
+    ],
+    "status": "match",
+    "pack": 12
+  },
+  {
+    "claim": [
+      "BOX-S",
+      "CN",
+      "2025-07-01",
+      12
+    ],
+    "sources": [
+      "A2"
+    ],
+    "status": "conflict",
+    "pack": 10
+  },
+  {
+    "claim": [
+      "BOX-S",
+      "CN",
+      "2025-07-01",
+      20
+    ],
+    "sources": [
+      "A2"
+    ],
+    "status": "conflict",
+    "pack": 10
+  },
+  {
+    "claim": [
+      "BOX-S",
+      "EU",
+      "2025-07-01",
+      12
+    ],
+    "sources": [
+      "C1"
+    ],
+    "status": "match",
+    "pack": 12
+  },
+  {
+    "claim": [
+      "BOX-S",
+      "JP",
+      "2025-07-01",
+      12
+    ],
+    "sources": [],
+    "status": "review",
+    "pack": null
+  },
+  {
+    "claim": [
+      "BOX-L",
+      "CN",
+      "2025-06-30",
+      20
+    ],
+    "sources": [],
+    "status": "review",
+    "pack": null
+  }
+]
