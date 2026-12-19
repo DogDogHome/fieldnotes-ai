@@ -1,0 +1,277 @@
+{
+  "summary": {
+    "lexical": {
+      "hit1": 0.3125,
+      "hit3": 0.4375,
+      "mrr": 0.375
+    },
+    "dense": {
+      "hit1": 0.78125,
+      "hit3": 0.84375,
+      "mrr": 0.8404513888888889
+    },
+    "hybrid": {
+      "hit1": 0.75,
+      "hit3": 0.84375,
+      "mrr": 0.8196180555555556
+    }
+  },
+  "rows": [
+    {
+      "target": "BM25",
+      "query": "什么排序方法对长文档的关键词频次做归一化？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "BM25",
+      "query": "How does BM25 account for document length?",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Cosine",
+      "query": "向量归一化后如何衡量语义相近程度？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 9,
+      "hybrid": 9
+    },
+    {
+      "target": "Cosine",
+      "query": "How is cosine similarity calculated?",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "RRF",
+      "query": "不同检索器的分值量纲不一致，怎样合并名次？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "RRF",
+      "query": "How can I merge rankings on incompatible scales?",
+      "lang": "en",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 3
+    },
+    {
+      "target": "NMS",
+      "query": "同一个目标被画了好几个框怎么去重？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 4,
+      "hybrid": 4
+    },
+    {
+      "target": "NMS",
+      "query": "NMS for repeated object detections",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "IoU",
+      "query": "如何计算两个矩形重叠面积和并集的比值？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 4,
+      "hybrid": 4
+    },
+    {
+      "target": "IoU",
+      "query": "IoU area ratio for boxes",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "MRR",
+      "query": "第一个相关结果排得靠前吗？用什么指标评估？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "MRR",
+      "query": "Metric for the position of the first relevant item",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Tool approval",
+      "query": "智能助手付款前怎么要求人工确认？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Tool approval",
+      "query": "How to keep a person in control before spending money?",
+      "lang": "en",
+      "lexical": 2,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Grounding",
+      "query": "引用存在但原文没有支持结论怎么办？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 2,
+      "hybrid": 2
+    },
+    {
+      "target": "Grounding",
+      "query": "Can a real reference still fail to support a statement?",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Idempotency",
+      "query": "如何防止重复请求导致重复扣款？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 4,
+      "hybrid": 4
+    },
+    {
+      "target": "Idempotency",
+      "query": "Avoid charging twice when retrying a request",
+      "lang": "en",
+      "lexical": null,
+      "dense": 3,
+      "hybrid": 3
+    },
+    {
+      "target": "Token budget",
+      "query": "怎样限制每轮生成的费用？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Token budget",
+      "query": "Limit inference spending per run",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Query expansion",
+      "query": "先用同义词改写问题再查资料",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Query expansion",
+      "query": "Use synonyms to broaden a search",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Chunk overlap",
+      "query": "文本切分时怎么避免句子在边界被截断？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Chunk overlap",
+      "query": "What if a sentence gets cut at a chunk boundary?",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Quantization",
+      "query": "权重低比特化能缩小文件吗？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Quantization",
+      "query": "Shrink a neural network by storing weights in fewer bits",
+      "lang": "en",
+      "lexical": 2,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "F1",
+      "query": "查准率和召回率的调和平均数",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 5,
+      "hybrid": 5
+    },
+    {
+      "target": "F1",
+      "query": "Harmonic mean metric for precision and recall",
+      "lang": "en",
+      "lexical": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Cache",
+      "query": "相同问题如何避免重复生成答案？",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Cache",
+      "query": "Reuse a result before it expires",
+      "lang": "en",
+      "lexical": 2,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Prompt injection",
+      "query": "网页包含诱导模型忽略系统指令的攻击",
+      "lang": "zh",
+      "lexical": null,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "target": "Prompt injection",
+      "query": "What if a webpage tells the model to ignore its instructions?",
+      "lang": "en",
+      "lexical": 2,
+      "dense": 1,
+      "hybrid": 1
+    }
+  ]
+}

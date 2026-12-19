@@ -1,0 +1,72 @@
+.lab textarea {
+  font: inherit;
+  padding: 12px 14px;
+  color: inherit;
+  resize: vertical;
+  width: 100%;
+  margin: 16px 0 0;
+  display: block;
+  border: 1px solid #ccd3dc;
+  border-radius: 7px;
+}
+.lab canvas.pad {
+  width: min(100%, 224px);
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+.lab label {
+  cursor: pointer;
+}
+.lab details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.lab summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.lab button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+#out h3 {
+  margin: 12px 0;
+}
+#out input {
+  display: block;
+}
+#out p {
+  margin-bottom: 20px;
+}
+#out small {
+  display: inline-block;
+}
+a[href='./scout/'].card {
+  order: -1;
+}
+a[href='./scout/'].card .cover:after {
+  content: '● LIVE';
+  color: #095841;
+  background: #ffffffdd;
+  border-radius: 20px;
+  padding: 4px 10px;
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font: 600 11px/1.5 monospace;
+}
+.grid .card .info {
+  min-height: 172px;
+}
+@media (max-width: 420px) {
+  .actions .primary {
+    gap: 9px;
+    padding: 12px 14px;
+  }
+  .actions {
+    gap: 13px;
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "question": "How should AI agents be evaluated beyond a single successful tool call?",
+  "events": [
+    {
+      "stage": "plan",
+      "focus": "Identify primary frameworks and benchmarks for evaluating AI agents on multi-step reliability, trajectory quality, and end-to-end task success rather than isolated tool calls.",
+      "query": "AI agent evaluation benchmarks multi-step task success trajectory reliability",
+      "academic": "AI agent evaluation; multi-step task completion; agent trajectory assessment; tool-use reliabili"
+    },
+    {
+      "stage": "search",
+      "providers": {
+        "DeepSeek Web": 6,
+        "OpenAlex": 3
+      },
+      "count": 27
+    },
+    {
+      "stage": "reflect",
+      "gap": "The findings cover trajectory diagnostics, failure taxonomies, and tool-failure recovery, but none provide evidence on how to measure reliability across repeated stochastic runs (pass^k / variance) or cost/latency trade-offs, so a single successful trajectory ",
+      "query": "AI agent evaluation pass^k reliability repeated runs variance cost latency benchmark",
+      "academic": "agent evaluation reliability pass^k repeated trials stochastic variance cost-aware benchmarking"
+    },
+    {
+      "stage": "rank",
+      "providers": {
+        "DeepSeek Web": 6,
+        "OpenAlex": 4
+      },
+      "count": 57
+    },
+    {
+      "stage": "draft",
+      "accepted": 5,
+      "proposed": 5
+    }
+  ],
+  "report": {
+    "claims": [
+      {
+        "text": "Evaluating an autonomous agent only by whether its final answer looks correct can conceal operational failures such as silent tool-call loops, unsafe shell commands, swallowed API errors, corrupted repository state, and brittle single-trial luck; rigorous evaluation by late 2026 is described as shifting toward trajectory-level, multi-trial (pass^k), state-verified assessment.",
+        "refs": [
+          1
+        ]
+      },
+      {
+        "text": "Final outcome labels give only a coarse view of long-horizon agent execution: they obscure differences in the execution process among successful trajectories and collapse failed trajectories that achieved different amounts of task-relevant progress, motivating semantic progress diagnostics for trajectory evaluation.",
+        "refs": [
+          2
+        ]
+      },
+      {
+        "text": "Capability and reliability diverge systematically as task duration grows, and pass@1 on short tasks is structurally blind to this divergence; a proposed reliability science framework for long-horizon agents uses four metrics including a Reliability Decay Curve and variance measures.",
+        "refs": [
+          3
+        ]
+      },
+      {
+        "text": "A synthesis of 27 benchmark, taxonomy, and audit papers spanning 19 distinct benchmarks found recurring failure modes across tool use, planning, reasoning, and multi-agent coordination that reported benchmark gains often obscure.",
+        "refs": [
+          4
+        ]
+      },
+      {
+        "text": "Repeated-trial evaluation exposes reliability and cost problems hidden by a single attempt per task: rerun-bench reports pass^k, flip rate, and cost spread (coefficient of variation) alongside pass rate, and notes that an agent that fixed a bug on Monday may fail the same task on Tuesday at twice the token cost.",
+        "refs": [
+          8
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "AI TECHNOLOGY SERIES #21 VERSION 2.0.0 (NOVEMBER 2026) PLAIN-ENGLISH EDITION",
+        "url": "https://zenodo.org/records/23046752/latest",
+        "text": "i US LLC) | ORCID: 0009-0002-9180-4946 | Concept DOI: 10.5281/zenodo…",
+        "provider": "DeepSeek Web",
+        "dense": 1,
+        "lexical": 6
+      },
+      {
+        "title": "Beyond Final Success: Semantic Progress Diagnostics for Agent Trajectory Evaluation",
+        "url": "https://aclanthology.org/2026.emnlp-main.2140/",
+        "text": "##### Abstract Large language model agents are increasingly expected…",
+        "provider": "DeepSeek Web",
+        "dense": 3,
+        "lexical": 5
+      },
+      {
+        "title": "Beyond pass@1: A Reliability Science Framework for Long-Horizon LLM Agents",
+        "url": "https://doi.org/10.48550/arxiv.2603.29231",
+        "text": "Existing benchmarks measure capability -- whether a model succeeds o…",
+        "provider": "OpenAlex",
+        "dense": 7,
+        "lexical": 3
+      },
+      {
+        "title": "Beyond the Leaderboard: A Synthesis of Tool-Use, Planning, and Reasoning Failures in Large Language ",
+        "url": "https://doi.org/10.48550/arxiv.2607.05775",
+        "text": "tract:Large language model (LLM) agents are increasingly evaluated o…",
+        "provider": "DeepSeek Web",
+        "dense": 16,
+        "lexical": 1
+      },
+      {
+        "title": "Claw-Eval: Towards Trustworthy Evaluation of Autonomous Agents",
+        "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/139588",
+        "text": "# Claw-Eval: Towards Trustworthy Evaluation of Autonomous Agents Bow…",
+        "provider": "DeepSeek Web",
+        "dense": 10,
+        "lexical": 18
+      },
+      {
+        "title": "EvoDev-Bench: Evaluating Coding Agents in Multi-Turn Iterative Interactions",
+        "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/139527",
+        "text": "# EvoDev-Bench: Evaluating Coding Agents in Multi-Turn Iterative Int…",
+        "provider": "DeepSeek Web",
+        "dense": 26,
+        "lexical": 8
+      },
+      {
+        "title": "agenticlens - structured_judge() records the judge's provider, prompt version, prompt",
+        "url": "https://pypi.org/project/agenticlens/0.14.0/",
+        "text": "## Experiments and Statistical Comparison An experiment runs the sam…",
+        "provider": "DeepSeek Web",
+        "dense": 30,
+        "lexical": 7
+      },
+      {
+        "title": "rerun-bench",
+        "url": "https://pypi.org/project/rerun-bench/0.1.1/",
+        "text": "rate from one attempt per task. That number hides what you live with…",
+        "provider": "DeepSeek Web",
+        "dense": 32,
+        "lexical": 13
+      },
+      {
+        "title": "Dayong Yang",
+        "url": "https://aclanthology.org/people/dayong-yang/unverified/",
+        "text": "yet existing benchmarks primarily evaluate static,...Our dual-branch…",
+        "provider": "DeepSeek Web",
+        "dense": 11,
+        "lexical": 45
+      }
+    ],
+    "status": "complete",
+    "limits": "The supplied excerpts are mostly abstracts and summaries without full methodological detail, sample sizes, or independent replication, so the specific metrics and reported figures (such as the 70.6% and 10.7% success rates) cannot be verified here, and no single consensus protocol for trajectory-level, multi-trial, sta",
+    "metrics": {
+      "model": "deepseek-flash",
+      "calls": 4,
+      "tokens": 3716,
+      "searches": 2,
+      "proposed": 5,
+      "retained": 5,
+      "chunks": 57,
+      "domains": 5,
+      "elapsed": 14.8
+    }
+  }
+}
