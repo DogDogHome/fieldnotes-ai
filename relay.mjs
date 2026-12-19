@@ -50,6 +50,22 @@ export function relay(lab, t) {
     const live = make('a', t('打开实时版 ↗', 'Open live version ↗'))
     live.href = 'https://23.95.192.150/#project-0'
     lab.insertBefore(live, out)
+  } else if (location.hostname === '23.95.192.150') {
+    const note = lab.querySelector('p')
+    run.disabled = true
+    fetch('/api/health', { cache: 'no-store', signal: AbortSignal.timeout(5000) })
+      .then((response) => {
+        if (!response.ok) throw new Error('Offline')
+        run.disabled = false
+      })
+      .catch(() => {
+        run.remove()
+        prompt.readOnly = true
+        note.textContent = t(
+          '实时生成已暂停。点击下方按钮，用固定示例体验本地审批。',
+          'Live generation is paused. Use the sample below to try the local review flow.',
+        )
+      })
   }
   function show(data) {
     out.replaceChildren()

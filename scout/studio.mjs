@@ -541,6 +541,21 @@ if (location.hostname.endsWith('.github.io')) {
     '当前只展示已保存的回放和评测。',
     'This page displays recorded runs and evaluations only.',
   )
+} else if (location.hostname === '23.95.192.150') {
+  submit.disabled = true
+  fetch('/api/health', { cache: 'no-store', signal: AbortSignal.timeout(5000) })
+    .then((response) => {
+      if (!response.ok) throw new Error('Offline')
+      submit.disabled = false
+    })
+    .catch(() => {
+      $('form').style.display = 'none'
+      $('#suggestions').replaceChildren(again)
+      $('#privacy').textContent = t(
+        '实时调研已暂停。你仍可查看以下调研回放、来源、执行轨迹和检索评测。',
+        'Live research is paused. The replay, sources, trace and benchmarks remain available.',
+      )
+    })
 }
 for (let i = 0; i < 26; i++) {
   const n = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse')

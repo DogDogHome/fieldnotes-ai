@@ -347,3 +347,11 @@ footer {
     padding: 25px 0;
   }
 }
+#dots span {
+  height: 16px;
+  border-radius: 3px;
+  background: #178064;
+}
+#dots .missed {
+  background: #d55329;
+}

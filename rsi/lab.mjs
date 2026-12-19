@@ -36,7 +36,7 @@ function render() {
   const scores = Object.entries(d.final.test)
     .map(
       ([k, v]) =>
-        `<div class="score ${k}"><span>${name(k)}</span><div class="track"><i style="width:${(v.correct / v.n) * 100}%"></i></div><b>${v.correct}/${v.n}</b></div>`,
+        `<div class="score ${k}"><span>${name(k)}</span><div class="track"><i></i></div><b>${v.correct}/${v.n}</b></div>`,
     )
     .join('')
   const lines = [d.seed, ...r.parent.map((k) => d.edits[k])].join('\n')
@@ -99,6 +99,10 @@ function render() {
     <section><h2>${t('实验边界', 'Scope')}</h2><p>${t('同一冻结模型从十条预写规则中选择修改。标签和评测器固定，未改权重或执行生成代码。两组各测试五个候选，自适应组另有反馈和选择开销。64 条自编判断共享 32 段证据，样本很小。Scout 迁移题改编自公开项目记录。结果不能外推到线上报告，也没有改动 Scout 的在线提示词。', 'The same frozen model chooses among ten fixed clauses. No weight updates, generated code execution or grader edits. Each arm tests five candidates. Feedback adds inference cost. The 64 authored decisions share 32 passages, including Scout project facts. No production prompt changed. This small test cannot establish general performance.')}</p>
     <p class="details mono">${esc(d.model)}　/　${d.calls} calls　/　${d.tokens} tokens　/　${d.seconds}s</p>
     <p><a class="source" href="${repo}/blob/main/docs/research-2026-h2.md">${t('下半年论文与设计取舍', 'Research notes ↗')}</a>　<a class="source" href="${repo}/tree/main/rsi">${t('复现实验', 'Reproduce ↗')}</a></p></section>`
+  const results = Object.values(d.final.test)
+  document.querySelectorAll('.track i').forEach((bar, i) => {
+    bar.style.width = (100 * results[i].correct) / results[i].n + '%'
+  })
 }
 $('#lab').addEventListener('click', (e) => {
   const b = e.target.closest('button')
