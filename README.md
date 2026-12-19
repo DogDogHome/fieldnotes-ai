@@ -2,6 +2,12 @@
 
 [**Portfolio**](https://mryakbuilds.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
 
+## When should an agent ask for help?
+
+[Try the routing lab](https://mryakbuilds.github.io/fieldnotes-ai/returns/meta.html) · [Data and reproduction](https://github.com/MrYakBuilds/return-ops/blob/main/study/META.md)
+
+A small model called every product an exact match, even after seeing more evidence. A second run used a fresh sample and Qwen3-4B in separate roles. Adjust the cost of a mistake, lookup, specialist review or delay and trace the choices on real Amazon ESCI labels.
+
 ## What should an agent forget?
 
 [Explore selective forgetting](https://mryakbuilds.github.io/fieldnotes-ai/returns/conflict.html) · [Sources and experiments](https://github.com/MrYakBuilds/return-ops/blob/main/study/CONFLICT.md)

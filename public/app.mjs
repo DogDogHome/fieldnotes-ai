@@ -96,7 +96,7 @@ function render() {
  <div class="status"><i></i>${t('正在寻找 Agent 工程师机会', 'Open to agent engineering roles')}</div>
  <h1><span>${t('你好，我是', 'Hello, I’m')}</span>Mr Yak<em>.</em></h1>
  <p class="intro">${t('硕士期间，我做中药材识别和 MRI 图像分类。做过电商后，我常拿一个问题测试模型：引用的规格表没错，但说的是同一款商品吗？现在我做检索、证据核验和 Agent 评估。', 'I studied medicinal material recognition and MRI classification. E-commerce gave me a new question. What if the evidence is accurate but describes a different product? I build and evaluate research agents.')}</p>
- <div class="actions"><a class="primary" href="./returns/conflict.html">${t('看 Agent 如何核对冲突', 'Explore rule conflicts')} <b>↗</b></a><a class="textlink" href="./learn/">${t('我的经历与十节实验', 'Timeline and 10 labs')} →</a></div></div>
+ <div class="actions"><a class="primary" href="./returns/meta.html">${t('让 Agent 决定何时求助', 'When should an agent ask for help?')} <b>↗</b></a><a class="textlink" href="./learn/">${t('我的经历与十节实验', 'Timeline and 10 labs')} →</a></div></div>
  <figure class="figure"><canvas width="540" height="404" aria-label="Interactive 3D trefoil"></canvas><figcaption class="caption"><span><b>FIG. 01</b> / TREFOIL</span><span>↔ ${t('拖动旋转', 'DRAG TO ROTATE')}</span></figcaption></figure></div>
  <section id="path"><div class="section"><h2>${t('学习与实践','My path')}</h2><a class="textlink" href="./learn/#recent">${t('近期经历','Recent work')} →</a></div>
  ${[
@@ -113,6 +113,7 @@ function render() {
  ].map(([id,label,tech],j)=>`<a class="row" href="./returns/#${id}"><small>0${j+1}</small><span>${label}</span><b class="meta">${tech}</b>↗</a>`).join('')}</section>
  <section id="model-run"><div class="section"><h2>${t('多 Agent 复盘','Agent review')}</h2><a class="textlink" href="./returns/team.html">Qwen3 ↗</a></div>
  <p>${t('工单缺一张照片，三个角色却都建议通过。查看真实模型的判断和两次重试，再看它能否把新工单分给正确的人。','A damage photo was missing. All three specialists recommended clearing the claim. Replay two retries and test the team on new cases.')}</p>
+ <a class="row" href="./returns/meta.html"><small>2026.12</small><span>${t('Agent 元认知 / 这次匹配，值得再查吗？','Metacognition / Is another check worth it?')}</span><b class="meta">AMAZON ESCI</b>↗</a>
  <a class="row" href="./returns/conflict.html"><small>2026.12</small><span>${t('选择性遗忘 / 两条记忆都说三点，还要查吗？','Selective forgetting / When two cached answers agree')}</span><b class="meta">IANA TZDB</b>↗</a>
  <a class="row" href="./returns/memory.html"><small>2026.12</small><span>${t('持续学习 / 纽约出租车收费规则变了，旧账怎么算？','Continual learning / New fares, old records')}</span><b class="meta">NYC TLC</b>↗</a>
  <a class="row" href="./returns/inquiry.html"><small>2026.12</small><span>${t('两个相同的投票结果，主控该查哪一单？','Same votes. Which return needs a second look?')}</span><b class="meta">Qwen3-14B</b>↗</a>
