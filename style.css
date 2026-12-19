@@ -84,6 +84,8 @@ header {
 }
 .brand img {
   width: 34px;
+  height: auto;
+  border-radius: 50%;
 }
 nav,
 .utils {
@@ -358,6 +360,15 @@ footer {
   display: grid;
   grid-template-columns: 1fr 2fr;
 }
+.about h2 {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 18px;
+}
+.about h2 img {
+  border-radius: 50%;
+}
 .about p {
   margin: 0 0 18px;
   max-width: 650px;
@@ -553,6 +564,10 @@ input[type='range'] {
   .figure {
     width: min(100%, 460px);
     margin: auto;
+  }
+  .about h2 img {
+    width: 56px;
+    height: 56px;
   }
   .grid,
   .about {

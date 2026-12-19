@@ -74,6 +74,8 @@ textarea:focus-visible {
 }
 .logo img {
   width: 30px;
+  height: auto;
+  border-radius: 50%;
 }
 .slash {
   color: #a3a9b6;
