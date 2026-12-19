@@ -2,6 +2,12 @@
 
 [**Portfolio**](https://mryakbuilds.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
 
+## Can a model learn from a blocked return?
+
+[Model collaboration replay](https://mryakbuilds.github.io/fieldnotes-ai/returns/team.html) · [Study code and results](https://github.com/MrYakBuilds/return-ops/tree/main/study)
+
+Qwen3-4B ran on a Colab T4 in separate specialist and coordinator roles. Two intercepted cases changed their vote after feedback. One explanation still confused elapsed days with age. The revised coordinator routed only 5 of 16 fresh cases correctly. The replay includes the failed edits and the original model messages.
+
 ## Return Ops
 
 [Inspect the work queue](https://mryakbuilds.github.io/fieldnotes-ai/returns/#desk) · [Local service and tests](https://github.com/MrYakBuilds/return-ops)
