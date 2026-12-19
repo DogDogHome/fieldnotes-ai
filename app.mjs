@@ -6,7 +6,7 @@ import { extras } from './interactive.mjs'
 import { decode, classify, scene, detect } from './vision.mjs'
 const $ = (s) => document.querySelector(s),
   dialog = $('dialog'),
-  hub = 'https://github.com/DogDogHome',
+  hub = 'https://github.com/MrYakBuilds',
   repo = hub + '/fieldnotes-ai'
 const mirror = location.hostname.endsWith('.github.io')
 const scoutURL = mirror ? 'https://23.95.192.150/scout/' : './scout/'
@@ -87,14 +87,14 @@ const t = (a, b) => (en ? b : a),
 const title = (n, a, b) => '<h2>' + t(a, b) + '<small>/ 0' + n + '</small></h2>'
 function render() {
   document.documentElement.lang = t('zh-CN', 'en')
-  document.title = 'DogDogHome — ' + t('Agent 工程与计算机视觉', 'Agent Engineering & Computer Vision')
+  document.title = 'Mr Yak — ' + t('Agent 工程与计算机视觉', 'Agent Engineering & Computer Vision')
   $('#root').innerHTML = `
- <header id="top"><a class="brand" href="#top"><img src="mr-yak.webp" alt="" width="34" height="34">DogDogHome</a>
+ <header id="top"><a class="brand" href="#top"><img src="mr-yak.webp" alt="" width="34" height="34">Mr Yak</a>
  <nav><a href="#work">${t('项目', 'Projects')}</a><a href="#notes">${t('博客', 'Writing')}</a><a href="#about">${t('关于我', 'About')}</a></nav>
  <div class="utils"><button id="lang">${t('EN', '中文')}</button>${link(hub, 'GitHub')}</div></header>
  <main><div class="hero"><div>
  <div class="status"><i></i>${t('正在寻找 Agent 工程师机会', 'Open to agent engineering roles')}</div>
- <h1><span>${t('你好，我是', 'Hello, I’m')}</span>DogDogHome<em>.</em></h1>
+ <h1><span>${t('你好，我是', 'Hello, I’m')}</span>Mr Yak<em>.</em></h1>
  <p class="intro">${t('我做 AI 调研助手和工业视觉实验。最近在研究一个问题：让模型根据错题修改提示词，能比随机挑选规则做得更好吗？', 'I build research agents and industrial vision experiments. Can an agent learn from its mistakes and beat random prompt search?')}</p>
  <div class="actions"><a class="primary" href="./rsi/">${t('查看自改进实验', 'Explore Prompt Lab')} <b>↗</b></a><a class="textlink" href="${scoutURL}">${t('试用 Scout', 'Try Scout')} ↗</a></div></div>
  <figure class="figure"><canvas width="540" height="404" aria-label="Interactive 3D trefoil"></canvas><figcaption class="caption"><span><b>FIG. 01</b> / TREFOIL</span><span>↔ ${t('拖动旋转', 'DRAG TO ROTATE')}</span></figcaption></figure></div>
@@ -107,8 +107,8 @@ function render() {
    )
    .reverse()
    .join('')}</section>
- <section id="about" class="about"><h2><img src="mr-yak.webp" width="84" height="84" alt="Mr Yak">${t('关于我', 'About me')}</h2><div><p>${t('我在寻找 Agent 工程师岗位，关注工具调用、检索评估和人机协作。这个站点是我的公开实验记录。我记录模型如何核对证据、什么时候需要人工复核，以及改动后哪些旧题做错了。欢迎在 GitHub 上讨论项目或联系我。', 'I’m looking for an agent engineering role, with a focus on tool use, retrieval evaluation and human review. This is my public lab notebook. I document evidence checks, handoffs to people and regressions. Find me on GitHub to discuss the work.')}</p>${link(hub, 'GitHub @DogDogHome')} &nbsp; · &nbsp; ${link(repo + '/issues', t('项目讨论', 'Discussions'))}</div></section></main>
- <footer><span>© 2026 DogDogHome</span><a href="#top">${t('回到顶部', 'Back to top')} ↑</a></footer>`
+ <section id="about" class="about"><h2><img src="mr-yak.webp" width="84" height="84" alt="Mr Yak">${t('关于我', 'About me')}</h2><div><p>${t('我在寻找 Agent 工程师岗位，关注工具调用、检索评估和人机协作。这个站点是我的公开实验记录。我记录模型如何核对证据、什么时候需要人工复核，以及改动后哪些旧题做错了。欢迎在 GitHub 上讨论项目或联系我。', 'I’m looking for an agent engineering role, with a focus on tool use, retrieval evaluation and human review. This is my public lab notebook. I document evidence checks, handoffs to people and regressions. Find me on GitHub to discuss the work.')}</p>${link(hub, 'GitHub @MrYakBuilds')} &nbsp; · &nbsp; ${link(repo + '/issues', t('项目讨论', 'Discussions'))}</div></section></main>
+ <footer><span>© 2026 Mr Yak</span><a href="#top">${t('回到顶部', 'Back to top')} ↑</a></footer>`
   sculpture($('.figure canvas'))
   cards()
   $('#lang').onclick = () => {

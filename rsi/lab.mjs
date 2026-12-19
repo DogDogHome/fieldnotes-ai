@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s)
-const repo = 'https://github.com/DogDogHome/fieldnotes-ai'
+const repo = 'https://github.com/MrYakBuilds/fieldnotes-ai'
 const get = async (path) => {
   const response = await fetch(path)
   if (!response.ok) throw Error('Missing replay')
