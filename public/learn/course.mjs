@@ -78,6 +78,7 @@ function render() {
     ['2026.12',link('../returns/#policy',t('LangChain 条款检索','LangChain policy search')),t('把商品核验时用过的市场和日期约束迁移到退货条款。即使关键词匹配，也要保留同时生效且相互冲突的要求。','Carry market and date constraints from listings into return policies. Even a strong keyword match cannot hide a contradictory rule.')],
     ['2026.12',link('../returns/#desk',t('LangGraph 多角色复核','LangGraph review desk')),t('由财务、条款和凭证三个角色分别核对。主控汇总后交人工审批。我用两笔并发请求测试，确保预留总额不超过订单余额。公开版回放模拟数据。','Balance, terms and evidence reviewers report to a supervisor before human approval. A concurrency test checks competing reservations. The public replay uses fictional data.')],
     ['2026.12',link('../returns/team.html',t('真实模型协作与复盘','Model collaboration and repair')),t('用 Qwen3-4B 给九张模拟售后工单做复核。第一次提示词修改没有通过选版。我加入只读工具和错题示例，再用新工单检验改动。','I ran Qwen3-4B on nine fictional cases. Prompt edits failed the first gate. I added read-only tools and examples and checked the changes on fresh tickets.')],
+    ['2026.12',link('../returns/lead.html',t('主控分单与自我修订','Coordinator routing and revision')),t('我固定三个角色的投票，用 4B 和 14B 主控各做三轮修订。两张投票完全相同的工单，一张需要补凭证，另一张藏着条款冲突。只看三票，主控能知道区别吗？','I froze three specialist votes and ran three rounds of edits with each model. Two cases share identical votes. One needs evidence, the other hides a policy conflict. Can the coordinator tell them apart?')],
   ]
   const lessons = [
     [

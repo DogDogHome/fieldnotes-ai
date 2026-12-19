@@ -2,6 +2,12 @@
 
 [**Portfolio**](https://mryakbuilds.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
 
+## Which agent lost the evidence?
+
+[Compare 4B, 14B and fixed priority](https://mryakbuilds.github.io/fieldnotes-ai/returns/lead.html) · [Run the study](https://github.com/MrYakBuilds/return-ops/blob/main/study/LEAD.md)
+
+A coordinator received the same three votes on two tickets with different destinations. Explore 16 frozen cases, six model-authored edits and 24 variations in message order or format. The replay uses synthetic data and runs locally in the browser.
+
 ## Can a model learn from a blocked return?
 
 [Model collaboration replay](https://mryakbuilds.github.io/fieldnotes-ai/returns/team.html) · [Study code and results](https://github.com/MrYakBuilds/return-ops/tree/main/study)
