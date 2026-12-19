@@ -2,6 +2,12 @@
 
 [**Portfolio**](https://mryakbuilds.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
 
+## When should the coordinator check the source?
+
+[Evidence replay](https://mryakbuilds.github.io/fieldnotes-ai/returns/inquiry.html) · [Protocol, model feedback and results](https://github.com/MrYakBuilds/return-ops/blob/main/study/INQUIRY.md)
+
+I compared a vote-only workflow, a clause-count heuristic, unconditional verification, Qwen3-14B's choice and a validation-selected policy. On 48 synthetic test cases with injected policy misses, the selected approach read 26 sets of terms, fixed 2 routes and spoiled 0 correct routes. It scored 32/48 versus 36/48 for the original prompt. On a new 96-ticket follow-up, the learned policy with a calculator scored 96/96. The priority-based calculation control scored 96/96. These are synthetic cases.
+
 ## Which agent lost the evidence?
 
 [Compare 4B, 14B and fixed priority](https://mryakbuilds.github.io/fieldnotes-ai/returns/lead.html) · [Run the study](https://github.com/MrYakBuilds/return-ops/blob/main/study/LEAD.md)
