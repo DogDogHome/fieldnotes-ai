@@ -1,6 +1,6 @@
-# Fieldnotes AI · DogDogHome
+# Fieldnotes AI · Mr Yak
 
-[**Portfolio**](https://dogdoghome.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://dogdoghome.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://dogdoghome.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
+[**Portfolio**](https://mryakbuilds.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
 
 ## Can an agent learn to review its own claims?
 

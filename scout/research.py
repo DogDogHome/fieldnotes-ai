@@ -11,7 +11,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 MODEL = "deepseek-flash"
 API = "https://api.deepseek.com"
-AGENT = "FieldnotesScout/2.0 (+https://github.com/DogDogHome/fieldnotes-ai)"
+AGENT = "FieldnotesScout/2.0 (+https://github.com/MrYakBuilds/fieldnotes-ai)"
 
 
 def clean(value, length):

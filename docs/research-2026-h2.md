@@ -2,7 +2,7 @@
 
 截至 2026-12-19。以下为选读，论文多为预印本。厂商发布与研究结果分列。项目在本地完成，未复现论文报告的提升幅度。
 
-[实验回放](https://dogdoghome.github.io/fieldnotes-ai/rsi/) · [运行方法](../rsi/README.md) · [逐题记录](../public/rsi/run.json)
+[实验回放](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [运行方法](../rsi/README.md) · [逐题记录](../public/rsi/run.json)
 
 ## 先分清谁在学习
 
@@ -35,6 +35,6 @@
 
 ## 独立视觉实验
 
-[工业复核预算](https://dogdoghome.github.io/fieldnotes-ai/inspection/) 展示另一个相似的问题。小模型漏掉的视图不会进入后续大模型或人工复核。轻量基线用多尺度局部对比度和极端随机树，在 50 个工件的 399 张照片上按官方三折分组。三折 AP 均值为 0.857。20% 和 30% 的预算向下取整后分别进入 79 和 118 张，漏掉 9 和 7 张可见缺陷图。工件都有缺陷，不能由此得到良品误拦率。
+[工业复核预算](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) 展示另一个相似的问题。小模型漏掉的视图不会进入后续大模型或人工复核。轻量基线用多尺度局部对比度和极端随机树，在 50 个工件的 399 张照片上按官方三折分组。三折 AP 均值为 0.857。20% 和 30% 的预算向下取整后分别进入 79 和 118 张，漏掉 9 和 7 张可见缺陷图。工件都有缺陷，不能由此得到良品误拦率。
 
 数据来自 Tabernik 等的 [KolektorSDD](https://www2.vicos.si/resources/kolektorsdd/) 与[论文](https://doi.org/10.1007/s10845-019-01476-x)，采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。仅做非商业研究。网站仅展示聚合统计，未发布图像。复现请在仓库外的工作目录将原始精标压缩包和三折划分分别保存为 `.data/ksdd.zip` 和 `.data/folds.zip`，安装 Pillow、NumPy、SciPy、scikit-learn，再执行 [inspection.py](../vision/inspection.py)。这项本地基线与提示词实验相互独立。

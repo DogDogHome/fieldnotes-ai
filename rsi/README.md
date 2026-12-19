@@ -1,6 +1,6 @@
 # Prompt Lab · Bounded prompt self-improvement
 
-[Interactive replay](https://dogdoghome.github.io/fieldnotes-ai/rsi/) · [中文研究笔记](../docs/research-2026-h2.md) · [Fixture](cases.tsv) · [Run](../public/rsi/run.json) · [Order checks](../public/rsi/orders.json)
+[Interactive replay](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [中文研究笔记](../docs/research-2026-h2.md) · [Fixture](cases.tsv) · [Run](../public/rsi/run.json) · [Order checks](../public/rsi/orders.json)
 
 Does feedback help a small model choose better evidence-checking instructions than shuffling those same instructions? One model acts as verifier and editor. Model weights, ten available clauses, labels, evaluator and acceptance rule stay fixed. This is a narrow prompt-level experiment. The optimizer never edits itself or the Scout service.
 
