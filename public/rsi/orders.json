@@ -1,0 +1,330 @@
+[
+  {
+    "order": 20,
+    "method": "adaptive",
+    "selected": [
+      "positive",
+      "precision"
+    ],
+    "edits": [
+      "positive",
+      "bilingual",
+      "strict",
+      "numbers",
+      "precision"
+    ],
+    "decisions": [
+      "accept",
+      "precision_guard",
+      "no_gain",
+      "no_gain",
+      "accept"
+    ],
+    "test": {
+      "predictions": "YNNNNNNNYNYNNNNNYNYNYNYN",
+      "correct": 19,
+      "false_yes": 0,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "NNYNNNYN",
+      "correct": 6,
+      "false_yes": 0,
+      "n": 8
+    }
+  },
+  {
+    "order": 20,
+    "method": "random",
+    "selected": [],
+    "edits": [
+      "example",
+      "polarity",
+      "strict",
+      "bilingual",
+      "precision"
+    ],
+    "decisions": [
+      "no_gain",
+      "no_gain",
+      "no_gain",
+      "precision_guard",
+      "no_gain"
+    ],
+    "test": {
+      "predictions": "NNNNNNNNNNNNNNNNNNNNNNNN",
+      "correct": 12,
+      "false_yes": 0,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "NNNNNNNN",
+      "correct": 4,
+      "false_yes": 0,
+      "n": 8
+    }
+  },
+  {
+    "order": 21,
+    "method": "adaptive",
+    "selected": [],
+    "edits": [
+      "recheck",
+      "precision",
+      "paraphrase",
+      "scope",
+      "strict"
+    ],
+    "decisions": [
+      "no_gain",
+      "no_gain",
+      "precision_guard",
+      "no_gain",
+      "no_gain"
+    ],
+    "test": {
+      "predictions": "NNNNNNNNNNNNNNNNNNNNNNNN",
+      "correct": 12,
+      "false_yes": 0,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "NNNNNNNN",
+      "correct": 4,
+      "false_yes": 0,
+      "n": 8
+    }
+  },
+  {
+    "order": 21,
+    "method": "random",
+    "selected": [],
+    "edits": [
+      "bilingual",
+      "strict",
+      "paraphrase",
+      "numbers",
+      "polarity"
+    ],
+    "decisions": [
+      "precision_guard",
+      "no_gain",
+      "precision_guard",
+      "no_gain",
+      "no_gain"
+    ],
+    "test": {
+      "predictions": "NNNNNNNNNNNNNNNNNNNNNNNN",
+      "correct": 12,
+      "false_yes": 0,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "NNNNNNNN",
+      "correct": 4,
+      "false_yes": 0,
+      "n": 8
+    }
+  },
+  {
+    "order": 22,
+    "method": "adaptive",
+    "selected": [
+      "positive"
+    ],
+    "edits": [
+      "strict",
+      "example",
+      "positive",
+      "scope",
+      "numbers"
+    ],
+    "decisions": [
+      "no_gain",
+      "no_gain",
+      "accept",
+      "no_gain",
+      "no_gain"
+    ],
+    "test": {
+      "predictions": "YNNNNNYNYNYNNNNNYNYNYNYN",
+      "correct": 20,
+      "false_yes": 0,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "NNYNNNYN",
+      "correct": 6,
+      "false_yes": 0,
+      "n": 8
+    }
+  },
+  {
+    "order": 22,
+    "method": "random",
+    "selected": [
+      "positive"
+    ],
+    "edits": [
+      "example",
+      "positive",
+      "recheck",
+      "bilingual",
+      "numbers"
+    ],
+    "decisions": [
+      "no_gain",
+      "accept",
+      "no_gain",
+      "precision_guard",
+      "no_gain"
+    ],
+    "test": {
+      "predictions": "YNNNNNYNYNYNNNNNYNYNYNYN",
+      "correct": 20,
+      "false_yes": 0,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "NNYNNNYN",
+      "correct": 6,
+      "false_yes": 0,
+      "n": 8
+    }
+  },
+  {
+    "order": 23,
+    "method": "adaptive",
+    "selected": [
+      "precision"
+    ],
+    "edits": [
+      "recheck",
+      "bilingual",
+      "numbers",
+      "precision",
+      "example"
+    ],
+    "decisions": [
+      "no_gain",
+      "precision_guard",
+      "no_gain",
+      "accept",
+      "no_gain"
+    ],
+    "test": {
+      "predictions": "NNNNNNNNNNNNNNNNNNYNYNNN",
+      "correct": 14,
+      "false_yes": 0,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "NNNNNNNN",
+      "correct": 4,
+      "false_yes": 0,
+      "n": 8
+    }
+  },
+  {
+    "order": 23,
+    "method": "random",
+    "selected": [
+      "precision",
+      "positive",
+      "polarity"
+    ],
+    "edits": [
+      "bilingual",
+      "precision",
+      "example",
+      "positive",
+      "polarity"
+    ],
+    "decisions": [
+      "precision_guard",
+      "accept",
+      "no_gain",
+      "accept",
+      "accept"
+    ],
+    "test": {
+      "predictions": "YYYNNYYNYNYNYNYNYNYNYNYN",
+      "correct": 21,
+      "false_yes": 2,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "YNYNNNYN",
+      "correct": 7,
+      "false_yes": 0,
+      "n": 8
+    }
+  },
+  {
+    "order": 24,
+    "method": "adaptive",
+    "selected": [
+      "scope",
+      "positive"
+    ],
+    "edits": [
+      "scope",
+      "bilingual",
+      "positive",
+      "strict",
+      "example"
+    ],
+    "decisions": [
+      "accept",
+      "precision_guard",
+      "accept",
+      "no_gain",
+      "no_gain"
+    ],
+    "test": {
+      "predictions": "YNNNNNYNNNYNNNNNNNYNYNYN",
+      "correct": 18,
+      "false_yes": 0,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "NNYNNNYN",
+      "correct": 6,
+      "false_yes": 0,
+      "n": 8
+    }
+  },
+  {
+    "order": 24,
+    "method": "random",
+    "selected": [
+      "precision"
+    ],
+    "edits": [
+      "paraphrase",
+      "bilingual",
+      "precision",
+      "strict",
+      "example"
+    ],
+    "decisions": [
+      "precision_guard",
+      "precision_guard",
+      "accept",
+      "no_gain",
+      "no_gain"
+    ],
+    "test": {
+      "predictions": "NNNNNNNNNNNNNNNNNNYNYNNN",
+      "correct": 14,
+      "false_yes": 0,
+      "n": 24
+    },
+    "transfer": {
+      "predictions": "NNNNNNNN",
+      "correct": 4,
+      "false_yes": 0,
+      "n": 8
+    }
+  }
+]

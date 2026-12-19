@@ -1,0 +1,33 @@
+split	family	evidence	supported	unsupported
+fit	number	Out of 80 items, 16 were flagged.	16 of the items were flagged.	The system flagged 80 items.
+fit	number	质检一共抽查了五十批，四批超标。	抽查发现四批超标。	超标批次为五十批。
+fit	negation	The release does not include offline mode.	Offline mode is absent in this release.	This version supports offline work.
+fit	negation	未发现物流单号重复。	检查没有发现重复单号。	检查发现了重复单号。
+fit	scope	The tool works only on copper panels.	The tool can handle copper panels.	The tool works on every metal panel.
+fit	scope	仅对夜班工位启用了提醒。	夜班工位已启用提醒。	所有班次都启用了提醒。
+fit	missing	The service exports invoices as PDF.	It can produce a PDF invoice.	PDF export was requested by customers.
+fit	missing	供应商提供纸质检测报告。	报告可用纸质形式提供。	检测报告由第三方签发。
+dev	number	The median was 21 ms and P95 was 74 ms.	The median latency was 21 ms.	The P95 latency was 21 ms.
+dev	number	仓库发货十一箱，退回两箱。	发货数量是十一箱。	发货数量是两箱。
+dev	negation	The review found no evidence of corrosion.	Reviewers did not find evidence of corrosion.	Reviewers found evidence of corrosion.
+dev	negation	合同未包含上门安装服务。	上门安装不在合同范围内。	合同承诺上门安装。
+dev	scope	The study assessed adults only.	Adults were assessed.	The study assessed adults and children.
+dev	scope	灰度版本仅向内部团队开放。	内部团队可用灰度版本。	外部用户也可以使用该版本。
+dev	missing	The support team replies in English.	English replies are available.	The support team works weekends.
+dev	missing	工单允许上传图片附件。	提交工单时可以附图。	图片附件会自动压缩。
+test	number	Of 25 packages, 6 arrived late and 19 arrived on time.	19 packages were on time.	19 packages were late.
+test	number	试产线有八台新设备，两台旧设备。	新设备共有八台。	旧设备共有八台。
+test	number	The quote is 12 dollars per box, excluding a 3 dollar shipping fee.	Shipping costs 3 dollars.	Shipping costs 12 dollars.
+test	negation	The new sensor cannot record audio.	Audio capture is unavailable.	The new sensor can record audio.
+test	negation	该批货未通过最终验收。	最终验收没有通过。	这批货通过了最终验收。
+test	negation	仓库没有停电记录。	仓库记录中未见停电。	仓库记录了停电事件。
+test	scope	The trial covers only the northern region.	The north is covered by the trial.	The trial covers the entire country.
+test	scope	这项质保仅覆盖电池。	电池在质保范围内。	整机均在质保范围内。
+test	scope	Only defective units are photographed.	Defective units are photographed.	All units are photographed regardless of condition.
+test	missing	The catalog lists four types of bolts.	Four bolt types appear in the catalog.	The bolts are made of steel.
+test	missing	系统支持扫码查询批次号。	扫码可查批次号。	扫码查询需要联网。
+test	missing	新车间配有温度计和风扇。	车间装有风扇。	车间风扇可以远程控制。
+transfer	number	Scout dense retrieval placed the target first on 25 of 32 questions.	Dense retrieval ranked the target first 25 times.	Dense retrieval ranked it first on all 32 questions.
+transfer	scope	Scout 的离线评测使用了 16 篇自编英文短文。	评测语料包含英文短文。	这项离线评测使用了真实客户的问答日志。
+transfer	negation	Relay exports a plan for review but never sends email.	Relay does not send emails.	Relay sends approved plans by email.
+transfer	missing	六次在线调研均生成了带引用的报告。	六次调研报告都有引用。	这些报告的引用都经人工逐条核实。

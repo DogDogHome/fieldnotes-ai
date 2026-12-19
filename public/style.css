@@ -609,3 +609,34 @@ input[type='range'] {
     transition: none;
   }
 }
+.vprompt {
+  background-color: #e2eafe;
+  color: #2645d6;
+}
+.vinspection {
+  background-color: #f9efcf;
+  color: #865115;
+}
+.actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .figure {
+    display: none;
+  }
+  .actions {
+    gap: 14px;
+  }
+  .actions a {
+    font-size: 13px;
+  }
+  .hero {
+    min-height: 0;
+  }
+  .hero > div {
+    min-width: 0;
+  }
+  .intro {
+    max-width: 100%;
+  }
+}

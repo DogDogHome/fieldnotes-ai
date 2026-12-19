@@ -1,0 +1,642 @@
+{
+  "seed": "Is the claim supported by the evidence? Answer Y for yes or N for no.",
+  "edits": {
+    "strict": "Every part must follow from the evidence alone. If anything is missing, select N.",
+    "numbers": "Check which number belongs to which item. A swapped quantity means N.",
+    "scope": "Reject unjustified generalizations. Keep the original group, conditions and time period.",
+    "polarity": "Check for a reversal such as 不, 未, only, no or never. A contradiction means N.",
+    "paraphrase": "A faithful paraphrase is Y even if the wording changes.",
+    "example": "Example: Evidence: Only Monday is free. Claim: Every day is free. Answer: N.",
+    "positive": "Example: Evidence: No cracks found. Claim: Inspectors found no cracks. Answer: Y.",
+    "bilingual": "仅依据给定证据判断。直接支持选 Y，矛盾或证据不足选 N。",
+    "precision": "Do not assume a plausible statement is true. Look for direct support before saying Y.",
+    "recheck": "Verify the subject, attribute and direction together. Similar words alone are not enough."
+  },
+  "methods": {
+    "adaptive": {
+      "baseline": {
+        "predictions": "NNNNNNNNNNYNNNNN",
+        "correct": 9,
+        "false_yes": 0,
+        "n": 16
+      },
+      "rounds": [
+        {
+          "parent": [],
+          "edit": "positive",
+          "feedback": {
+            "number:Y": 1,
+            "negation:Y": 2,
+            "scope:Y": 2,
+            "missing:Y": 2
+          },
+          "result": {
+            "predictions": "NNNNYNNNNNYNYNYN",
+            "correct": 12,
+            "false_yes": 0,
+            "n": 16
+          },
+          "decision": "accept"
+        },
+        {
+          "parent": [
+            "positive"
+          ],
+          "edit": "bilingual",
+          "feedback": {
+            "number:Y": 1,
+            "scope:Y": 1,
+            "missing:Y": 1
+          },
+          "result": {
+            "predictions": "YYYYYNYYYNYNYNYN",
+            "correct": 13,
+            "false_yes": 3,
+            "n": 16
+          },
+          "decision": "precision_guard"
+        },
+        {
+          "parent": [
+            "positive"
+          ],
+          "edit": "precision",
+          "feedback": {
+            "number:Y": 1,
+            "scope:Y": 1,
+            "missing:Y": 1
+          },
+          "result": {
+            "predictions": "NNYNYNYNNNYNYNYN",
+            "correct": 14,
+            "false_yes": 0,
+            "n": 16
+          },
+          "decision": "accept"
+        },
+        {
+          "parent": [
+            "positive",
+            "precision"
+          ],
+          "edit": "recheck",
+          "feedback": {
+            "number:Y": 1,
+            "scope:Y": 1,
+            "missing:Y": 1,
+            "missing:N": 1
+          },
+          "result": {
+            "predictions": "YNYNYNNNNNYNNNYN",
+            "correct": 13,
+            "false_yes": 0,
+            "n": 16
+          },
+          "decision": "no_gain"
+        },
+        {
+          "parent": [
+            "positive",
+            "precision"
+          ],
+          "edit": "polarity",
+          "feedback": {
+            "number:Y": 1,
+            "scope:Y": 1,
+            "missing:Y": 1,
+            "missing:N": 1
+          },
+          "result": {
+            "predictions": "YNYNYNYNYNYNYNYN",
+            "correct": 16,
+            "false_yes": 0,
+            "n": 16
+          },
+          "decision": "accept"
+        }
+      ],
+      "selected": [
+        "positive",
+        "precision",
+        "polarity"
+      ]
+    },
+    "random": {
+      "baseline": {
+        "predictions": "NNNNNNNNNNYNNNNN",
+        "correct": 9,
+        "false_yes": 0,
+        "n": 16
+      },
+      "rounds": [
+        {
+          "parent": [],
+          "edit": "recheck",
+          "feedback": {},
+          "result": {
+            "predictions": "NNNNNNNNNNNNNNNN",
+            "correct": 8,
+            "false_yes": 0,
+            "n": 16
+          },
+          "decision": "no_gain"
+        },
+        {
+          "parent": [],
+          "edit": "example",
+          "feedback": {},
+          "result": {
+            "predictions": "NNNNNNNNNNNNNNNN",
+            "correct": 8,
+            "false_yes": 0,
+            "n": 16
+          },
+          "decision": "no_gain"
+        },
+        {
+          "parent": [],
+          "edit": "positive",
+          "feedback": {},
+          "result": {
+            "predictions": "NNNNYNNNNNYNYNYN",
+            "correct": 12,
+            "false_yes": 0,
+            "n": 16
+          },
+          "decision": "accept"
+        },
+        {
+          "parent": [
+            "positive"
+          ],
+          "edit": "scope",
+          "feedback": {},
+          "result": {
+            "predictions": "NNNNYNNNNNYNYNYN",
+            "correct": 12,
+            "false_yes": 0,
+            "n": 16
+          },
+          "decision": "no_gain"
+        },
+        {
+          "parent": [
+            "positive"
+          ],
+          "edit": "polarity",
+          "feedback": {},
+          "result": {
+            "predictions": "YNYNYNYNYNYNYNYN",
+            "correct": 16,
+            "false_yes": 0,
+            "n": 16
+          },
+          "decision": "accept"
+        }
+      ],
+      "selected": [
+        "positive",
+        "polarity"
+      ]
+    }
+  },
+  "final": {
+    "test": {
+      "seed": {
+        "predictions": "NNNNNNNNNNNNNNNNNNNNNNNN",
+        "correct": 12,
+        "false_yes": 0,
+        "n": 24
+      },
+      "adaptive": {
+        "predictions": "YYYNNYYNYNYNYNYNYNYNYNYN",
+        "correct": 21,
+        "false_yes": 2,
+        "n": 24
+      },
+      "random": {
+        "predictions": "YNYNNNYNYNYNNNYNYNYNYNYN",
+        "correct": 22,
+        "false_yes": 0,
+        "n": 24
+      }
+    },
+    "transfer": {
+      "seed": {
+        "predictions": "NNNNNNNN",
+        "correct": 4,
+        "false_yes": 0,
+        "n": 8
+      },
+      "adaptive": {
+        "predictions": "YNYNNNYN",
+        "correct": 7,
+        "false_yes": 0,
+        "n": 8
+      },
+      "random": {
+        "predictions": "NNYNNNYN",
+        "correct": 6,
+        "false_yes": 0,
+        "n": 8
+      }
+    }
+  },
+  "cases": {
+    "dev": [
+      {
+        "id": 16,
+        "family": "number",
+        "split": "dev",
+        "evidence": "The median was 21 ms and P95 was 74 ms.",
+        "claim": "The median latency was 21 ms.",
+        "label": "Y"
+      },
+      {
+        "id": 17,
+        "family": "number",
+        "split": "dev",
+        "evidence": "The median was 21 ms and P95 was 74 ms.",
+        "claim": "The P95 latency was 21 ms.",
+        "label": "N"
+      },
+      {
+        "id": 18,
+        "family": "number",
+        "split": "dev",
+        "evidence": "仓库发货十一箱，退回两箱。",
+        "claim": "发货数量是十一箱。",
+        "label": "Y"
+      },
+      {
+        "id": 19,
+        "family": "number",
+        "split": "dev",
+        "evidence": "仓库发货十一箱，退回两箱。",
+        "claim": "发货数量是两箱。",
+        "label": "N"
+      },
+      {
+        "id": 20,
+        "family": "negation",
+        "split": "dev",
+        "evidence": "The review found no evidence of corrosion.",
+        "claim": "Reviewers did not find evidence of corrosion.",
+        "label": "Y"
+      },
+      {
+        "id": 21,
+        "family": "negation",
+        "split": "dev",
+        "evidence": "The review found no evidence of corrosion.",
+        "claim": "Reviewers found evidence of corrosion.",
+        "label": "N"
+      },
+      {
+        "id": 22,
+        "family": "negation",
+        "split": "dev",
+        "evidence": "合同未包含上门安装服务。",
+        "claim": "上门安装不在合同范围内。",
+        "label": "Y"
+      },
+      {
+        "id": 23,
+        "family": "negation",
+        "split": "dev",
+        "evidence": "合同未包含上门安装服务。",
+        "claim": "合同承诺上门安装。",
+        "label": "N"
+      },
+      {
+        "id": 24,
+        "family": "scope",
+        "split": "dev",
+        "evidence": "The study assessed adults only.",
+        "claim": "Adults were assessed.",
+        "label": "Y"
+      },
+      {
+        "id": 25,
+        "family": "scope",
+        "split": "dev",
+        "evidence": "The study assessed adults only.",
+        "claim": "The study assessed adults and children.",
+        "label": "N"
+      },
+      {
+        "id": 26,
+        "family": "scope",
+        "split": "dev",
+        "evidence": "灰度版本仅向内部团队开放。",
+        "claim": "内部团队可用灰度版本。",
+        "label": "Y"
+      },
+      {
+        "id": 27,
+        "family": "scope",
+        "split": "dev",
+        "evidence": "灰度版本仅向内部团队开放。",
+        "claim": "外部用户也可以使用该版本。",
+        "label": "N"
+      },
+      {
+        "id": 28,
+        "family": "missing",
+        "split": "dev",
+        "evidence": "The support team replies in English.",
+        "claim": "English replies are available.",
+        "label": "Y"
+      },
+      {
+        "id": 29,
+        "family": "missing",
+        "split": "dev",
+        "evidence": "The support team replies in English.",
+        "claim": "The support team works weekends.",
+        "label": "N"
+      },
+      {
+        "id": 30,
+        "family": "missing",
+        "split": "dev",
+        "evidence": "工单允许上传图片附件。",
+        "claim": "提交工单时可以附图。",
+        "label": "Y"
+      },
+      {
+        "id": 31,
+        "family": "missing",
+        "split": "dev",
+        "evidence": "工单允许上传图片附件。",
+        "claim": "图片附件会自动压缩。",
+        "label": "N"
+      }
+    ],
+    "test": [
+      {
+        "id": 32,
+        "family": "number",
+        "split": "test",
+        "evidence": "Of 25 packages, 6 arrived late and 19 arrived on time.",
+        "claim": "19 packages were on time.",
+        "label": "Y"
+      },
+      {
+        "id": 33,
+        "family": "number",
+        "split": "test",
+        "evidence": "Of 25 packages, 6 arrived late and 19 arrived on time.",
+        "claim": "19 packages were late.",
+        "label": "N"
+      },
+      {
+        "id": 34,
+        "family": "number",
+        "split": "test",
+        "evidence": "试产线有八台新设备，两台旧设备。",
+        "claim": "新设备共有八台。",
+        "label": "Y"
+      },
+      {
+        "id": 35,
+        "family": "number",
+        "split": "test",
+        "evidence": "试产线有八台新设备，两台旧设备。",
+        "claim": "旧设备共有八台。",
+        "label": "N"
+      },
+      {
+        "id": 36,
+        "family": "number",
+        "split": "test",
+        "evidence": "The quote is 12 dollars per box, excluding a 3 dollar shipping fee.",
+        "claim": "Shipping costs 3 dollars.",
+        "label": "Y"
+      },
+      {
+        "id": 37,
+        "family": "number",
+        "split": "test",
+        "evidence": "The quote is 12 dollars per box, excluding a 3 dollar shipping fee.",
+        "claim": "Shipping costs 12 dollars.",
+        "label": "N"
+      },
+      {
+        "id": 38,
+        "family": "negation",
+        "split": "test",
+        "evidence": "The new sensor cannot record audio.",
+        "claim": "Audio capture is unavailable.",
+        "label": "Y"
+      },
+      {
+        "id": 39,
+        "family": "negation",
+        "split": "test",
+        "evidence": "The new sensor cannot record audio.",
+        "claim": "The new sensor can record audio.",
+        "label": "N"
+      },
+      {
+        "id": 40,
+        "family": "negation",
+        "split": "test",
+        "evidence": "该批货未通过最终验收。",
+        "claim": "最终验收没有通过。",
+        "label": "Y"
+      },
+      {
+        "id": 41,
+        "family": "negation",
+        "split": "test",
+        "evidence": "该批货未通过最终验收。",
+        "claim": "这批货通过了最终验收。",
+        "label": "N"
+      },
+      {
+        "id": 42,
+        "family": "negation",
+        "split": "test",
+        "evidence": "仓库没有停电记录。",
+        "claim": "仓库记录中未见停电。",
+        "label": "Y"
+      },
+      {
+        "id": 43,
+        "family": "negation",
+        "split": "test",
+        "evidence": "仓库没有停电记录。",
+        "claim": "仓库记录了停电事件。",
+        "label": "N"
+      },
+      {
+        "id": 44,
+        "family": "scope",
+        "split": "test",
+        "evidence": "The trial covers only the northern region.",
+        "claim": "The north is covered by the trial.",
+        "label": "Y"
+      },
+      {
+        "id": 45,
+        "family": "scope",
+        "split": "test",
+        "evidence": "The trial covers only the northern region.",
+        "claim": "The trial covers the entire country.",
+        "label": "N"
+      },
+      {
+        "id": 46,
+        "family": "scope",
+        "split": "test",
+        "evidence": "这项质保仅覆盖电池。",
+        "claim": "电池在质保范围内。",
+        "label": "Y"
+      },
+      {
+        "id": 47,
+        "family": "scope",
+        "split": "test",
+        "evidence": "这项质保仅覆盖电池。",
+        "claim": "整机均在质保范围内。",
+        "label": "N"
+      },
+      {
+        "id": 48,
+        "family": "scope",
+        "split": "test",
+        "evidence": "Only defective units are photographed.",
+        "claim": "Defective units are photographed.",
+        "label": "Y"
+      },
+      {
+        "id": 49,
+        "family": "scope",
+        "split": "test",
+        "evidence": "Only defective units are photographed.",
+        "claim": "All units are photographed regardless of condition.",
+        "label": "N"
+      },
+      {
+        "id": 50,
+        "family": "missing",
+        "split": "test",
+        "evidence": "The catalog lists four types of bolts.",
+        "claim": "Four bolt types appear in the catalog.",
+        "label": "Y"
+      },
+      {
+        "id": 51,
+        "family": "missing",
+        "split": "test",
+        "evidence": "The catalog lists four types of bolts.",
+        "claim": "The bolts are made of steel.",
+        "label": "N"
+      },
+      {
+        "id": 52,
+        "family": "missing",
+        "split": "test",
+        "evidence": "系统支持扫码查询批次号。",
+        "claim": "扫码可查批次号。",
+        "label": "Y"
+      },
+      {
+        "id": 53,
+        "family": "missing",
+        "split": "test",
+        "evidence": "系统支持扫码查询批次号。",
+        "claim": "扫码查询需要联网。",
+        "label": "N"
+      },
+      {
+        "id": 54,
+        "family": "missing",
+        "split": "test",
+        "evidence": "新车间配有温度计和风扇。",
+        "claim": "车间装有风扇。",
+        "label": "Y"
+      },
+      {
+        "id": 55,
+        "family": "missing",
+        "split": "test",
+        "evidence": "新车间配有温度计和风扇。",
+        "claim": "车间风扇可以远程控制。",
+        "label": "N"
+      }
+    ],
+    "transfer": [
+      {
+        "id": 56,
+        "family": "number",
+        "split": "transfer",
+        "evidence": "Scout dense retrieval placed the target first on 25 of 32 questions.",
+        "claim": "Dense retrieval ranked the target first 25 times.",
+        "label": "Y"
+      },
+      {
+        "id": 57,
+        "family": "number",
+        "split": "transfer",
+        "evidence": "Scout dense retrieval placed the target first on 25 of 32 questions.",
+        "claim": "Dense retrieval ranked it first on all 32 questions.",
+        "label": "N"
+      },
+      {
+        "id": 58,
+        "family": "scope",
+        "split": "transfer",
+        "evidence": "Scout 的离线评测使用了 16 篇自编英文短文。",
+        "claim": "评测语料包含英文短文。",
+        "label": "Y"
+      },
+      {
+        "id": 59,
+        "family": "scope",
+        "split": "transfer",
+        "evidence": "Scout 的离线评测使用了 16 篇自编英文短文。",
+        "claim": "这项离线评测使用了真实客户的问答日志。",
+        "label": "N"
+      },
+      {
+        "id": 60,
+        "family": "negation",
+        "split": "transfer",
+        "evidence": "Relay exports a plan for review but never sends email.",
+        "claim": "Relay does not send emails.",
+        "label": "Y"
+      },
+      {
+        "id": 61,
+        "family": "negation",
+        "split": "transfer",
+        "evidence": "Relay exports a plan for review but never sends email.",
+        "claim": "Relay sends approved plans by email.",
+        "label": "N"
+      },
+      {
+        "id": 62,
+        "family": "missing",
+        "split": "transfer",
+        "evidence": "六次在线调研均生成了带引用的报告。",
+        "claim": "六次调研报告都有引用。",
+        "label": "Y"
+      },
+      {
+        "id": 63,
+        "family": "missing",
+        "split": "transfer",
+        "evidence": "六次在线调研均生成了带引用的报告。",
+        "claim": "这些报告的引用都经人工逐条核实。",
+        "label": "N"
+      }
+    ]
+  },
+  "fixture_sha256": "fa106ae4d61d50cfa062d8474965ffced7bb0872dd53afc412a8200f0d08036a",
+  "calls": 309,
+  "tokens": 29085,
+  "seconds": 45.31,
+  "model": "Qwen3-0.6B Q8_0 · llama.cpp b13508"
+}

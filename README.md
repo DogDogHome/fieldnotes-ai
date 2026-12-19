@@ -1,5 +1,15 @@
 # Fieldnotes AI · DogDogHome
 
+[**Portfolio**](https://dogdoghome.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://dogdoghome.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://dogdoghome.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
+
+## Can an agent learn to review its own claims?
+
+[Prompt Lab](rsi/) runs a small frozen model as both evidence checker and prompt editor. Review five candidate edits, two rejected changes and every final prediction. On 24 authored holdout claims the seed answered 12 correctly, the adaptive loop 21 and a shuffled control 22. Two incorrect numbers passed the adaptive prompt. Five additional order trials yielded two wins, two ties and a loss. The result motivates stronger numeric checks. It does not establish a general benefit from self-improvement.
+
+[Industrial inspection](vision/inspection.py) ranks 399 KolektorSDD views with part-disjoint folds. Moving from 79 to 118 manual reviews catches just two extra defect views. The replay contains aggregate metrics only. See [data attribution and limitations](docs/research-2026-h2.md).
+
+## Scout and Relay
+
 [**Try Scout ↗**](https://23.95.192.150/scout/) · [中文项目说明](scout/README.zh-CN.md) · [个人博客](https://23.95.192.150/) · [System design](scout/README.md) · [Evaluation data](public/scout/scout-replay/)
 
 Scout is a bilingual research agent with two rounds of live search, a local multilingual vector database and claim-level review. Run it on the public site without providing a key. The initial view is a replay. Submit a new question to watch a live run.
@@ -58,4 +68,4 @@ node vision/eval.mjs
 
 Digits are a re-encoded and repartitioned subset of E. Alpaydin & C. Kaynak, [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), distributed via [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html). Synthetic layouts are generated in the browser. Sources for the research notes are linked in the interface and public/agents.mjs.
 
-The artwork is a procedurally sampled trefoil. All rendering, retrieval and vision calculations in the public demo run locally in the browser.
+The artwork is a procedurally sampled trefoil. Prompt Lab and the inspection page replay recorded results. Scout live inference and retrieval run on the original backend. The GitHub Pages mirror never receives model credentials.

@@ -32,17 +32,11 @@ const tabs = {
 const suggestions = [
   [
     t('混合检索', 'Hybrid retrieval'),
-    t(
-      '混合检索在什么情况下会输给纯向量检索？',
-      'When does hybrid retrieval underperform dense retrieval?',
-    ),
+    t('混合检索在什么情况下会输给纯向量检索？', 'When does hybrid retrieval underperform dense retrieval?'),
   ],
   [
     t('Agent 评测', 'Agent evaluation'),
-    t(
-      '如何衡量多步 Agent 完成任务的可靠性？',
-      'How can we evaluate the reliability of multi-step agents?',
-    ),
+    t('如何衡量多步 Agent 完成任务的可靠性？', 'How can we evaluate the reliability of multi-step agents?'),
   ],
   [
     t('端侧模型', 'On-device AI'),
@@ -106,9 +100,7 @@ function trace(e) {
     n.append(
       el(
         'p',
-        t('从上轮向量库重新召回 ', 'Retrieved from prior index: ') +
-          e.reused +
-          t(' 个片段', ' passages'),
+        t('从上轮向量库重新召回 ', 'Retrieved from prior index: ') + e.reused + t(' 个片段', ' passages'),
       ),
     )
   if (e.query) n.append(el('code', e.query))
@@ -124,8 +116,7 @@ function trace(e) {
     )
     n.append(el('small', e.count + t(' 个累计片段', ' indexed chunks')))
   }
-  if (e.stage === 'rank')
-    n.append(el('p', 'Multilingual E5 + BM25 → RRF → ' + t('域名去重', 'domain cap')))
+  if (e.stage === 'rank') n.append(el('p', 'Multilingual E5 + BM25 → RRF → ' + t('域名去重', 'domain cap')))
   if (e.stage === 'draft')
     n.append(el('p', e.accepted + ' / ' + e.proposed + t(' 条引用格式有效', ' well-formed claims')))
   if (e.stage === 'done')
@@ -219,10 +210,7 @@ function finish(r, cached = false) {
     const pass = el('button', t('交给 Relay 拆解行动清单 →', 'Make an action plan in Relay →'))
     pass.id = 'relay'
     pass.onclick = () => {
-      sessionStorage.scoutHandoff = (question + '\n' + r.claims.map((c) => c.text).join('\n')).slice(
-        0,
-        980,
-      )
+      sessionStorage.scoutHandoff = (question + '\n' + r.claims.map((c) => c.text).join('\n')).slice(0, 980)
       location.href = '../#project-0'
     }
     $('#report').append(pass)
@@ -368,10 +356,7 @@ $('form').onsubmit = async (e) => {
   } catch (err) {
     $('#stamp').textContent = 'SCOUT  /  PAUSED'
     $('#message').textContent = ['410', '404'].includes(err.message)
-      ? t(
-          '之前的调研已过期，请作为新问题提交。',
-          'The earlier run has expired. Submit as a new question.',
-        )
+      ? t('之前的调研已过期，请作为新问题提交。', 'The earlier run has expired. Submit as a new question.')
       : err.message === '429'
         ? t(
             '已达到体验额度。可查看示例或稍后再试。',
@@ -436,10 +421,7 @@ async function benchmark() {
     for (const r of subset)
       detail.append(
         el('p', r.query),
-        el(
-          'small',
-          r.target + ' · BM25 ' + (r.lexical || '–') + ' / E5 ' + r.dense + ' / RRF ' + r.hybrid,
-        ),
+        el('small', r.target + ' · BM25 ' + (r.lexical || '–') + ' / E5 ' + r.dense + ' / RRF ' + r.hybrid),
       )
   }
   for (const [key, label] of [
@@ -476,8 +458,7 @@ async function benchmark() {
     ok = rows.filter((r) => r.status === 'complete')
   const panel = el('div', undefined, 'metric')
   const seconds = ok.map((r) => r.elapsed).sort((a, b) => a - b)
-  const mid =
-    (seconds[Math.floor((seconds.length - 1) / 2)] + seconds[Math.floor(seconds.length / 2)]) / 2
+  const mid = (seconds[Math.floor((seconds.length - 1) / 2)] + seconds[Math.floor(seconds.length / 2)]) / 2
   panel.append(
     el('b', t('完整流程实测', 'Live pipeline test') + ' · ' + live.date),
     el(
@@ -491,10 +472,7 @@ async function benchmark() {
     ),
     el(
       'small',
-      t(
-        '这是固定问题的运行检查，不代表事实准确率。',
-        'Fixed-question smoke test, not factual accuracy.',
-      ),
+      t('这是固定问题的运行检查，不代表事实准确率。', 'Fixed-question smoke test, not factual accuracy.'),
     ),
   )
   const cases = el('details')
@@ -532,10 +510,7 @@ $('#privacy').textContent = t(
   '每天每个 IP 最多 4 次，全站 30 次。问题会发送至 DeepSeek，搜索词会提交给 OpenAlex。缓存约 6 小时，请勿输入隐私或密钥。',
   '4 runs per IP, 30 total daily. Questions go to DeepSeek and search terms to OpenAlex. Cached for ~6 hours. No secrets or personal data.',
 )
-input.placeholder = t(
-  '想研究什么？例如，如何评测多轮 Agent 的可靠性？',
-  'What would you like to research?',
-)
+input.placeholder = t('想研究什么？例如，如何评测多轮 Agent 的可靠性？', 'What would you like to research?')
 input.oninput = () => ($('#counter').textContent = input.value.length + ' / 240')
 submit.textContent = t('开始调研 ↗', 'Research ↗')
 $('#lang').textContent = t('EN', '中文')
@@ -556,6 +531,17 @@ for (const [title, q] of suggestions) {
 const again = el('button', t('↻ 示例回放', '↻ Replay'))
 again.onclick = replay
 $('#suggestions').append(again)
+if (location.hostname.endsWith('.github.io')) {
+  const live = el('a', t('到原站开始实时调研 ↗', 'Start live research on Scout ↗'), 'action')
+  live.href = 'https://23.95.192.150/scout/'
+  $('form').hidden = true
+  $('form').style.display = 'none'
+  $('#suggestions').replaceChildren(live, again)
+  $('#privacy').textContent = t(
+    '当前只展示已保存的回放和评测。',
+    'This page displays recorded runs and evaluations only.',
+  )
+}
 for (let i = 0; i < 26; i++) {
   const n = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse')
   for (const [k, v] of Object.entries({

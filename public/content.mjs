@@ -122,3 +122,24 @@ posts.push([
     ],
   ],
 ])
+posts.push([
+  '验证集全对，为什么还要回看错题？',
+  'Perfect validation. Why inspect failures?',
+  'PROMPT LAB',
+  [
+    [
+      '我让一个小模型判断原文是否支持结论，再用错题统计选择下一条提示词。五轮后，两个搜索方法在验证集上都答对了 16 题。',
+      'A small model checked claims and chose edits from its mistakes. Both search methods solved all 16 validation items after five rounds.',
+    ],
+    ['一次值得保留的回滚', 'A rollback worth keeping'],
+    [
+      '第二轮增加中文说明，答对的题从 12 道变成 13 道，却多放过了 3 条错误主张。系统退回上一版。这个约束只看验证集，无法保证其他数据上的表现。',
+      'A bilingual edit raised the count from 12 to 13 but let three false claims through. The gate rejected it. Validation cannot guarantee the same protection on new data.',
+    ],
+    ['数字相同，含义却不同', 'Right number, wrong meaning'],
+    [
+      '25 个包裹，6 个迟到，19 个准时。最终版却接受了“19 个迟到”。下个实验会单独核验数字对应的对象、单位与时间，并用新的题组判断是否值得增加这一步。',
+      'Of 25 parcels, six were late and 19 on time. The final prompt accepted “19 were late.” A future test should check quantity, unit and event together on fresh examples.',
+    ],
+  ],
+])

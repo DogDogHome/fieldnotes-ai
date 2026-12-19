@@ -8,6 +8,78 @@ const $ = (s) => document.querySelector(s),
   dialog = $('dialog'),
   hub = 'https://github.com/DogDogHome',
   repo = hub + '/fieldnotes-ai'
+const mirror = location.hostname.endsWith('.github.io')
+const scoutURL = mirror ? 'https://23.95.192.150/scout/' : './scout/'
+const catalog = [
+  {
+    id: 'prompt',
+    type: 1,
+    url: './rsi/',
+    details: [
+      'Prompt Lab · 提示词自改进',
+      'Prompt Lab · Self-improvement',
+      '模型用自己的错题调整提示词。跟随五次尝试，检查两次回滚与随机对照。',
+      'Inspect five prompt revisions, two rollbacks and a shuffled baseline on the same evidence checks.',
+      'Qwen3|Prompt RSI|Holdout',
+    ],
+  },
+  { id: 'scout', type: 1, url: scoutURL, legacy: 1 },
+  { id: 'relay', type: 1, legacy: 0 },
+  {
+    id: 'inspection',
+    type: 2,
+    url: './inspection/',
+    details: [
+      '工业视觉 · 复核预算',
+      'Industrial vision · Triage',
+      '399 张照片中有 52 张可见缺陷。调整复核预算，观察漏检与人工成本的关系。',
+      'Vary the review budget across 399 industrial images. See how many of 52 defect views are missed.',
+      'KolektorSDD|ExtraTrees|Group CV',
+    ],
+  },
+  { id: 'glyph', type: 2, legacy: 2 },
+  { id: 'frame', type: 2, legacy: 3 },
+]
+const article = [
+  { slug: 'approval', date: '2026.12.18', target: 'relay' },
+  { slug: 'evidence', date: '2026.12.18', target: 'scout' },
+  { slug: 'detection', date: '2026.12.18', target: 'frame' },
+  { slug: 'fusion', date: '2026.12.18', target: 'scout' },
+  { slug: 'prompt-search', date: '2026.12.19', target: 'prompt' },
+]
+for (let i = article.length; i < posts.length; i++)
+  article.push({ slug: String(i), date: '', target: 'scout' })
+const projectURL = (p) => p.url || '#project-' + p.id
+const number = (n) => String(n + 1).padStart(2, '0')
+const chart = (id) => {
+  const scores = id === 'prompt' ? [9, 12, 13, 14, 13, 16] : [36, 43, 45]
+  const x = (i) => (id === 'prompt' ? 76 + i * 73 : 120 + i * 140)
+  const y = (v) => (id === 'prompt' ? 142 - (v - 9) * 14 : 142 - (v - 36) * 10)
+  return (
+    '<svg viewBox="0 0 520 192" aria-hidden="true"><path d="M54 152H470" stroke="currentColor" opacity=".4"/>' +
+    scores
+      .map(
+        (v, i) =>
+          '<rect x="' +
+          (x(i) - 14) +
+          '" y="' +
+          y(v) +
+          '" width="28" height="' +
+          (152 - y(v)) +
+          '" rx="4" fill="' +
+          (id === 'prompt' && [2, 4].includes(i) ? '#ed734a' : 'currentColor') +
+          '"/><text x="' +
+          x(i) +
+          '" y="' +
+          (y(v) - 9) +
+          '" font-size="12" text-anchor="middle" fill="currentColor">' +
+          v +
+          '</text>',
+      )
+      .join('') +
+    '</svg>'
+  )
+}
 let en = Number(localStorage.lang === 'en'),
   filter = 0
 const t = (a, b) => (en ? b : a),
@@ -23,19 +95,19 @@ function render() {
  <main><div class="hero"><div>
  <div class="status"><i></i>${t('正在寻找 Agent 工程师机会', 'Open to agent engineering roles')}</div>
  <h1><span>${t('你好，我是', 'Hello, I’m')}</span>DogDogHome<em>.</em></h1>
- <p class="intro">${t('我构建能联网调研、核对证据的 AI 助手，也做计算机视觉实验。在这里可以试用工具、检查错例，复现每一次评测。', 'I build AI agents and computer vision experiments. Try the tools, inspect mistakes and read the engineering decisions behind them.')}</p>
- <div class="actions"><a class="primary" href="./scout/">${t('体验 Scout 调研', 'Try Scout')} <b>↗</b></a><a class="textlink" href="#work">${t('全部项目', 'All projects')} ↓</a></div></div>
+ <p class="intro">${t('我做 AI 调研助手和工业视觉实验。最近在研究一个问题：让模型根据错题修改提示词，能比随机挑选规则做得更好吗？', 'I build research agents and industrial vision experiments. Can an agent learn from its mistakes and beat random prompt search?')}</p>
+ <div class="actions"><a class="primary" href="./rsi/">${t('查看自改进实验', 'Explore Prompt Lab')} <b>↗</b></a><a class="textlink" href="${scoutURL}">${t('试用 Scout', 'Try Scout')} ↗</a></div></div>
  <figure class="figure"><canvas width="540" height="404" aria-label="Interactive 3D trefoil"></canvas><figcaption class="caption"><span><b>FIG. 01</b> / TREFOIL</span><span>↔ ${t('拖动旋转', 'DRAG TO ROTATE')}</span></figcaption></figure></div>
- <section id="work"><div class="section">${title(4, '精选项目', 'Selected work')}<div class="filters"></div></div><div class="grid"></div></section>
+ <section id="work"><div class="section">${title(catalog.length, '精选项目', 'Selected work')}<div class="filters"></div></div><div class="grid"></div></section>
  <section id="notes"><div class="section">${title(posts.length, '工程笔记', 'Engineering notes')}${link(repo, 'Source')}</div>
  ${posts
    .map(
      (a, i) =>
-       `<a href="#post-${i}" class="row"><small>2026.12.18</small><span>${a[en]}</span><b class="meta">${a[2]}</b>↗</a>`,
+       `<a href="#post-${article[i].slug}" class="row"><small>${article[i].date}</small><span>${a[en]}</span><b class="meta">${a[2]}</b>↗</a>`,
    )
    .reverse()
    .join('')}</section>
- <section id="about" class="about"><h2>${t('关于我', 'About me')}</h2><div><p>${t('我在寻找 Agent 工程师岗位，关注工具调用、检索评估和人机协作。这个站点是我的公开实验记录。每个项目都有可运行的代码、测试样例和适用范围说明。欢迎在 GitHub 上讨论项目或联系我。', 'I’m looking for an agent engineering role, with a focus on tool use, retrieval evaluation and human review. This is my public lab notebook. Each project includes runnable code, examples and limitations. Find me on GitHub to discuss the work.')}</p>${link(hub, 'GitHub @DogDogHome')} &nbsp; · &nbsp; ${link(repo + '/issues', t('项目讨论', 'Discussions'))}</div></section></main>
+ <section id="about" class="about"><h2>${t('关于我', 'About me')}</h2><div><p>${t('我在寻找 Agent 工程师岗位，关注工具调用、检索评估和人机协作。这个站点是我的公开实验记录。我记录模型如何核对证据、什么时候需要人工复核，以及改动后哪些旧题做错了。欢迎在 GitHub 上讨论项目或联系我。', 'I’m looking for an agent engineering role, with a focus on tool use, retrieval evaluation and human review. This is my public lab notebook. I document evidence checks, handoffs to people and regressions. Find me on GitHub to discuss the work.')}</p>${link(hub, 'GitHub @DogDogHome')} &nbsp; · &nbsp; ${link(repo + '/issues', t('项目讨论', 'Discussions'))}</div></section></main>
  <footer><span>© 2026 DogDogHome</span><a href="#top">${t('回到顶部', 'Back to top')} ↑</a></footer>`
   sculpture($('.figure canvas'))
   cards()
@@ -66,15 +138,16 @@ function cards() {
         cards()
       }),
   )
-  $('.grid').innerHTML = projects
-    .map((p, i) =>
-      filter && filter !== 1 + Number(i > 1)
-        ? ''
-        : `<a class="card" href="${i === 1 ? './scout/' : '#project-' + i}"><div class="cover v${i}"><span class="num">0${[2, 1, 3, 4][i]} / ${i < 2 ? 'AGENT' : 'CV'}</span>${cover(i)}</div><div class="info"><div class="title"><span class="arrow">↗</span>${p[en]}</div><p>${p[2 + en]}</p>${p[4]
-            .split('|')
-            .map((k) => '<span class="tag">' + k + '</span>')
-            .join('')}</div></a>`,
-    )
+  $('.grid').innerHTML = catalog
+    .map((entry, n) => {
+      if (filter && filter !== entry.type) return ''
+      const p = entry.details || projects[entry.legacy]
+      const artwork = entry.details ? chart(entry.id) : cover(entry.legacy)
+      return `<a class="card" href="${projectURL(entry)}"><div class="cover v${entry.legacy ?? entry.id}"><span class="num">${number(n)} / ${entry.type === 1 ? 'AGENT' : 'CV'}</span>${artwork}</div><div class="info"><div class="title"><span class="arrow">↗</span>${p[en]}</div><p>${p[2 + en]}</p>${p[4]
+        .split('|')
+        .map((k) => '<span class="tag">' + k + '</span>')
+        .join('')}</div></a>`
+    })
     .join('')
 }
 const close = () => {
@@ -91,22 +164,27 @@ dialog.onclick = (e) => {
 }
 let data
 async function route() {
-  const m = location.hash.match(/^#(project|post)-(\d)$/)
+  const m = location.hash.match(/^#(project|post)-([a-z0-9-]+)$/)
   if (!m) {
     dialog.close()
     return
   }
-  const i = +m[2],
-    post = m[1] === 'post',
-    p = (post ? posts : projects)[i]
-  if (!p) return
-  if (!post && i === 1) {
-    location.replace('./scout/')
+  const post = m[1] === 'post'
+  const numeric = /^\d+$/.test(m[2])
+  const entry = catalog.find((x) => (numeric ? x.legacy === Number(m[2]) : x.id === m[2]))
+  const i = post ? (numeric ? Number(m[2]) : article.findIndex((x) => x.slug === m[2])) : entry?.legacy
+  if (!post && entry?.url) {
+    location.replace(entry.url)
+    return
+  }
+  const p = (post ? posts : projects)[i]
+  if (!p) {
+    dialog.close()
     return
   }
   $('#detail').innerHTML =
     '<small>' +
-    (post ? p[2] + ' · 2026.12.18' : 'PROJECT / 0' + [2, 1, 3, 4][i]) +
+    (post ? p[2] + ' · ' + article[i].date : 'PROJECT / ' + number(catalog.indexOf(entry))) +
     '</small><h2>' +
     p[en] +
     '</h2>'
@@ -116,7 +194,7 @@ async function route() {
     $('#detail').innerHTML +=
       p[3].map(([a, b], j) => (j % 2 ? '<h3>' + t(a, b) + '</h3>' : '<p>' + t(a, b) + '</p>')).join('') +
       '<a href="#project-' +
-      [0, 1, 3, 1][i] +
+      article[i].target +
       '">' +
       t('打开相关实验', 'Try the experiment') +
       ' →</a>'

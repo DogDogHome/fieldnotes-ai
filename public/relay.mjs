@@ -26,9 +26,7 @@ export function relay(lab, t) {
   lab.append(
     make(
       'small',
-      imported
-        ? t('已导入 Scout 结论 · 可编辑', 'EDITABLE HANDOFF FROM SCOUT')
-        : 'RELAY / DEEPSEEK FLASH',
+      imported ? t('已导入 Scout 结论 · 可编辑', 'EDITABLE HANDOFF FROM SCOUT') : 'RELAY / DEEPSEEK FLASH',
     ),
     prompt,
     make(
@@ -43,6 +41,16 @@ export function relay(lab, t) {
   )
   const preview = make('button', t('试用本地审批', 'Preview review flow'))
   lab.insertBefore(preview, out)
+  if (location.hostname.endsWith('.github.io')) {
+    run.remove()
+    lab.querySelector('p').textContent = t(
+      '这里可以离线体验人工审批。实时生成请使用原站。',
+      'Review a local example here. Live generation runs on the original site.',
+    )
+    const live = make('a', t('打开实时版 ↗', 'Open live version ↗'))
+    live.href = 'https://23.95.192.150/#project-0'
+    lab.insertBefore(live, out)
+  }
   function show(data) {
     out.replaceChildren()
     out.append(
@@ -60,11 +68,7 @@ export function relay(lab, t) {
       field.maxLength = 220
       field.value = action
       field.setAttribute('aria-label', 'Action ' + (i + 1))
-      out.append(
-        make('b', t('步骤 ', 'Step ') + (i + 1)),
-        field,
-        make('p', t('验收：', 'Check: ') + check),
-      )
+      out.append(make('b', t('步骤 ', 'Step ') + (i + 1)), field, make('p', t('验收：', 'Check: ') + check))
       return field
     })
     const risk = make('p', data.risk)
