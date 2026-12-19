@@ -96,7 +96,7 @@ function render() {
  <div class="status"><i></i>${t('正在寻找 Agent 工程师机会', 'Open to agent engineering roles')}</div>
  <h1><span>${t('你好，我是', 'Hello, I’m')}</span>Mr Yak<em>.</em></h1>
  <p class="intro">${t('硕士期间，我做中药材识别和 MRI 图像分类。做过电商后，我常拿一个问题测试模型：引用的规格表没错，但说的是同一款商品吗？现在我做检索、证据核验和 Agent 评估。', 'I studied medicinal material recognition and MRI classification. E-commerce gave me a new question. What if the evidence is accurate but describes a different product? I build and evaluate research agents.')}</p>
- <div class="actions"><a class="primary" href="./returns/#desk">${t('查看售后工单', 'Explore Return Ops')} <b>↗</b></a><a class="textlink" href="./learn/">${t('我的经历与十节实验', 'Timeline and 10 labs')} →</a></div></div>
+ <div class="actions"><a class="primary" href="./returns/team.html">${t('看模型如何复盘', 'Replay the agents')} <b>↗</b></a><a class="textlink" href="./learn/">${t('我的经历与十节实验', 'Timeline and 10 labs')} →</a></div></div>
  <figure class="figure"><canvas width="540" height="404" aria-label="Interactive 3D trefoil"></canvas><figcaption class="caption"><span><b>FIG. 01</b> / TREFOIL</span><span>↔ ${t('拖动旋转', 'DRAG TO ROTATE')}</span></figcaption></figure></div>
  <section id="path"><div class="section"><h2>${t('学习与实践','My path')}</h2><a class="textlink" href="./learn/#recent">${t('近期经历','Recent work')} →</a></div>
  ${[
@@ -111,6 +111,9 @@ function render() {
  ['policy',t('条款检索 / 选择有效版本，保留冲突证据','Policy search / Conflicting sources'),'LangChain'],
  ['desk',t('售后复核 / 三个角色协作，人工审批','Case review / Specialists and human approval'),'LangGraph']
  ].map(([id,label,tech],j)=>`<a class="row" href="./returns/#${id}"><small>0${j+1}</small><span>${label}</span><b class="meta">${tech}</b>↗</a>`).join('')}</section>
+ <section id="model-run"><div class="section"><h2>${t('多 Agent 复盘','Agent review')}</h2><a class="textlink" href="./returns/team.html">Qwen3 ↗</a></div>
+ <p>${t('工单缺一张照片，三个角色却都建议通过。查看真实模型的判断和两次重试，再看它能否把新工单分给正确的人。','A damage photo was missing. All three specialists recommended clearing the claim. Replay two retries and test the team on new cases.')}</p>
+ <a class="row" href="./returns/team.html"><small>2026.12</small><span>${t('工单联调、五次改版与新题检验','Desk integration, five revisions and unseen cases')}</span><b class="meta">Tesla T4</b>↗</a></section>
  <section id="work"><div class="section">${title(catalog.length, '精选项目', 'Selected work')}<div class="filters"></div></div><div class="grid"></div></section>
  <section id="notes"><div class="section">${title(posts.length, '工程笔记', 'Engineering notes')}${link(repo, 'Source')}</div>
  ${posts

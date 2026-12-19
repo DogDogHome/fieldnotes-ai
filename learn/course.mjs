@@ -77,6 +77,7 @@ function render() {
     ['2026.12',link('../returns/#ledger',t('电商对账','Returns ledger')),t('一张订单有多笔申请。先从 CSV 导入实付和历史退款，合并同订单的申请，计算还有多少钱可以预留。','Import paid amounts and prior credits, group claims by order and measure the remaining balance.')],
     ['2026.12',link('../returns/#policy',t('LangChain 条款检索','LangChain policy search')),t('把商品核验时用过的市场和日期约束迁移到退货条款。即使关键词匹配，也要保留同时生效且相互冲突的要求。','Carry market and date constraints from listings into return policies. Even a strong keyword match cannot hide a contradictory rule.')],
     ['2026.12',link('../returns/#desk',t('LangGraph 多角色复核','LangGraph review desk')),t('由财务、条款和凭证三个角色分别核对。主控汇总后交人工审批。我用两笔并发请求测试，确保预留总额不超过订单余额。公开版回放模拟数据。','Balance, terms and evidence reviewers report to a supervisor before human approval. A concurrency test checks competing reservations. The public replay uses fictional data.')],
+    ['2026.12',link('../returns/team.html',t('真实模型协作与复盘','Model collaboration and repair')),t('用 Qwen3-4B 给九张模拟售后工单做复核。第一次提示词修改没有通过选版。我加入只读工具和错题示例，再用新工单检验改动。','I ran Qwen3-4B on nine fictional cases. Prompt edits failed the first gate. I added read-only tools and examples and checked the changes on fresh tickets.')],
   ]
   const lessons = [
     [
