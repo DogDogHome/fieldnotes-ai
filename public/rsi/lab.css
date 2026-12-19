@@ -40,6 +40,9 @@ header {
   padding: 21px 0;
   border-bottom: 1px solid var(--line);
 }
+.brand img {
+  border-radius: 50%;
+}
 .brand {
   font-size: 20px;
   font-weight: bold;
