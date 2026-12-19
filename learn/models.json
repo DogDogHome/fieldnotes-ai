@@ -1,0 +1,257 @@
+{
+  "route": {
+    "n": 32,
+    "bow": 16,
+    "unordered": 16,
+    "position": 32,
+    "examples": [
+      {
+        "route": "oslo to lima",
+        "gold": "oslo",
+        "bow": "oslo",
+        "unordered": "oslo",
+        "position": "oslo"
+      },
+      {
+        "route": "oslo to kyoto",
+        "gold": "oslo",
+        "bow": "oslo",
+        "unordered": "kyoto",
+        "position": "oslo"
+      },
+      {
+        "route": "oslo to rome",
+        "gold": "oslo",
+        "bow": "rome",
+        "unordered": "rome",
+        "position": "oslo"
+      },
+      {
+        "route": "oslo to dubai",
+        "gold": "oslo",
+        "bow": "dubai",
+        "unordered": "dubai",
+        "position": "oslo"
+      },
+      {
+        "route": "lima to oslo",
+        "gold": "lima",
+        "bow": "oslo",
+        "unordered": "oslo",
+        "position": "lima"
+      },
+      {
+        "route": "lima to perth",
+        "gold": "lima",
+        "bow": "lima",
+        "unordered": "perth",
+        "position": "lima"
+      },
+      {
+        "route": "lima to accra",
+        "gold": "lima",
+        "bow": "lima",
+        "unordered": "accra",
+        "position": "lima"
+      },
+      {
+        "route": "lima to busan",
+        "gold": "lima",
+        "bow": "busan",
+        "unordered": "lima",
+        "position": "lima"
+      },
+      {
+        "route": "perth to lima",
+        "gold": "perth",
+        "bow": "lima",
+        "unordered": "perth",
+        "position": "perth"
+      },
+      {
+        "route": "perth to kyoto",
+        "gold": "perth",
+        "bow": "perth",
+        "unordered": "perth",
+        "position": "perth"
+      },
+      {
+        "route": "perth to rome",
+        "gold": "perth",
+        "bow": "rome",
+        "unordered": "perth",
+        "position": "perth"
+      },
+      {
+        "route": "perth to dubai",
+        "gold": "perth",
+        "bow": "dubai",
+        "unordered": "perth",
+        "position": "perth"
+      },
+      {
+        "route": "kyoto to oslo",
+        "gold": "kyoto",
+        "bow": "oslo",
+        "unordered": "kyoto",
+        "position": "kyoto"
+      },
+      {
+        "route": "kyoto to perth",
+        "gold": "kyoto",
+        "bow": "perth",
+        "unordered": "perth",
+        "position": "kyoto"
+      },
+      {
+        "route": "kyoto to accra",
+        "gold": "kyoto",
+        "bow": "accra",
+        "unordered": "accra",
+        "position": "kyoto"
+      },
+      {
+        "route": "kyoto to busan",
+        "gold": "kyoto",
+        "bow": "busan",
+        "unordered": "busan",
+        "position": "kyoto"
+      },
+      {
+        "route": "accra to lima",
+        "gold": "accra",
+        "bow": "lima",
+        "unordered": "accra",
+        "position": "accra"
+      },
+      {
+        "route": "accra to kyoto",
+        "gold": "accra",
+        "bow": "accra",
+        "unordered": "accra",
+        "position": "accra"
+      },
+      {
+        "route": "accra to rome",
+        "gold": "accra",
+        "bow": "rome",
+        "unordered": "accra",
+        "position": "accra"
+      },
+      {
+        "route": "accra to dubai",
+        "gold": "accra",
+        "bow": "dubai",
+        "unordered": "accra",
+        "position": "accra"
+      },
+      {
+        "route": "rome to oslo",
+        "gold": "rome",
+        "bow": "rome",
+        "unordered": "rome",
+        "position": "rome"
+      },
+      {
+        "route": "rome to perth",
+        "gold": "rome",
+        "bow": "rome",
+        "unordered": "perth",
+        "position": "rome"
+      },
+      {
+        "route": "rome to accra",
+        "gold": "rome",
+        "bow": "rome",
+        "unordered": "accra",
+        "position": "rome"
+      },
+      {
+        "route": "rome to busan",
+        "gold": "rome",
+        "bow": "rome",
+        "unordered": "rome",
+        "position": "rome"
+      },
+      {
+        "route": "busan to lima",
+        "gold": "busan",
+        "bow": "busan",
+        "unordered": "lima",
+        "position": "busan"
+      },
+      {
+        "route": "busan to kyoto",
+        "gold": "busan",
+        "bow": "busan",
+        "unordered": "busan",
+        "position": "busan"
+      },
+      {
+        "route": "busan to rome",
+        "gold": "busan",
+        "bow": "rome",
+        "unordered": "rome",
+        "position": "busan"
+      },
+      {
+        "route": "busan to dubai",
+        "gold": "busan",
+        "bow": "dubai",
+        "unordered": "dubai",
+        "position": "busan"
+      },
+      {
+        "route": "dubai to oslo",
+        "gold": "dubai",
+        "bow": "dubai",
+        "unordered": "dubai",
+        "position": "dubai"
+      },
+      {
+        "route": "dubai to perth",
+        "gold": "dubai",
+        "bow": "dubai",
+        "unordered": "perth",
+        "position": "dubai"
+      },
+      {
+        "route": "dubai to accra",
+        "gold": "dubai",
+        "bow": "dubai",
+        "unordered": "accra",
+        "position": "dubai"
+      },
+      {
+        "route": "dubai to busan",
+        "gold": "dubai",
+        "bow": "dubai",
+        "unordered": "dubai",
+        "position": "dubai"
+      }
+    ]
+  },
+  "digits": {
+    "n": 360,
+    "clean": {
+      "knn": 353,
+      "cnn": 352
+    },
+    "shift": {
+      "knn": 231,
+      "cnn": 210
+    }
+  },
+  "split": {
+    "slice": {
+      "shared": 120,
+      "n": 120,
+      "correct": 120
+    },
+    "group": {
+      "shared": 0,
+      "n": 120,
+      "correct": 51
+    }
+  }
+}

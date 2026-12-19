@@ -90,13 +90,13 @@ function render() {
   document.title = 'Mr Yak — ' + t('Agent 工程与计算机视觉', 'Agent Engineering & Computer Vision')
   $('#root').innerHTML = `
  <header id="top"><a class="brand" href="#top"><img src="mr-yak.webp" alt="" width="34" height="34">Mr Yak</a>
- <nav><a href="#work">${t('项目', 'Projects')}</a><a href="#notes">${t('博客', 'Writing')}</a><a href="#about">${t('关于我', 'About')}</a></nav>
+ <nav><a href="./learn/">${t('学习路线', 'Learning path')}</a><a href="#work">${t('项目', 'Projects')}</a><a href="#notes">${t('博客', 'Writing')}</a><a href="#about">${t('关于我', 'About')}</a></nav>
  <div class="utils"><button id="lang">${t('EN', '中文')}</button>${link(hub, 'GitHub')}</div></header>
  <main><div class="hero"><div>
  <div class="status"><i></i>${t('正在寻找 Agent 工程师机会', 'Open to agent engineering roles')}</div>
  <h1><span>${t('你好，我是', 'Hello, I’m')}</span>Mr Yak<em>.</em></h1>
  <p class="intro">${t('我做 AI 调研助手和工业视觉实验。最近在研究一个问题：让模型根据错题修改提示词，能比随机挑选规则做得更好吗？', 'I build research agents and industrial vision experiments. Can an agent learn from its mistakes and beat random prompt search?')}</p>
- <div class="actions"><a class="primary" href="./rsi/">${t('查看自改进实验', 'Explore Prompt Lab')} <b>↗</b></a><a class="textlink" href="${scoutURL}">${t('试用 Scout', 'Try Scout')} ↗</a></div></div>
+ <div class="actions"><a class="primary" href="./rsi/">${t('查看自改进实验', 'Explore Prompt Lab')} <b>↗</b></a><a class="textlink" href="./learn/">${t('从分类到 Agent · 七节课', 'From classifiers to agents')} →</a></div></div>
  <figure class="figure"><canvas width="540" height="404" aria-label="Interactive 3D trefoil"></canvas><figcaption class="caption"><span><b>FIG. 01</b> / TREFOIL</span><span>↔ ${t('拖动旋转', 'DRAG TO ROTATE')}</span></figcaption></figure></div>
  <section id="work"><div class="section">${title(catalog.length, '精选项目', 'Selected work')}<div class="filters"></div></div><div class="grid"></div></section>
  <section id="notes"><div class="section">${title(posts.length, '工程笔记', 'Engineering notes')}${link(repo, 'Source')}</div>
