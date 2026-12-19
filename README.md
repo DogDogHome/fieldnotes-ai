@@ -2,6 +2,12 @@
 
 [**Portfolio**](https://mryakbuilds.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
 
+## How do old forecasts survive a rule change?
+
+[Explore versioned memory](https://mryakbuilds.github.io/fieldnotes-ai/returns/memory.html) · [Data, results and papers](https://github.com/MrYakBuilds/return-ops/blob/main/study/MEMORY.md)
+
+I replayed six monthly NYC TLC files. A monitor sees forecast errors, a candidate learns from two days and a third day decides whether to keep it. Switch between event date and knowledge date to see which version was available.
+
 ## When should the coordinator check the source?
 
 [Evidence replay](https://mryakbuilds.github.io/fieldnotes-ai/returns/inquiry.html) · [Protocol, model feedback and results](https://github.com/MrYakBuilds/return-ops/blob/main/study/INQUIRY.md)

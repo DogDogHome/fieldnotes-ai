@@ -80,6 +80,7 @@ function render() {
     ['2026.12',link('../returns/team.html',t('真实模型协作与复盘','Model collaboration and repair')),t('用 Qwen3-4B 给九张模拟售后工单做复核。第一次提示词修改没有通过选版。我加入只读工具和错题示例，再用新工单检验改动。','I ran Qwen3-4B on nine fictional cases. Prompt edits failed the first gate. I added read-only tools and examples and checked the changes on fresh tickets.')],
     ['2026.12',link('../returns/lead.html',t('主控分单与自我修订','Coordinator routing and revision')),t('我固定三个角色的投票，用 4B 和 14B 主控各做三轮修订。两张投票完全相同的工单，一张需要补凭证，另一张藏着条款冲突。只看三票，主控能知道区别吗？','I froze three specialist votes and ran three rounds of edits with each model. Two cases share identical votes. One needs evidence, the other hides a policy conflict. Can the coordinator tell them apart?')],
     ['2026.12',link('../returns/inquiry.html',t('主控查证与策略学习','Learning when to check evidence')),t('我把条款期限放进只读工具，主控先决定要不要查。用 40 张模拟工单比较查证前后的得失，再用 24 张选版，最后在 48 张保留工单上统计纠错与误拦。自改建议在新题上失效后，我又用 96 张工单比较模型复核与程序核算。','I put return limits behind a read-only tool. I compared the value of checking on 40 synthetic cases, selected a policy on 24 and measured fixes and harms on 48 held-out cases. After the edit failed, I compared a model and a calculator on 96 new tickets.')],
+    ['2026.12',link('../returns/memory.html',t('规则漂移与长期记忆','Drift and long-term memory')),t('纽约市调整出租车收费后，直接覆盖模型会怎样？我用六个月的 TLC 公开记录，比较冻结、覆盖、混合回放和按日期取版。试试把更新推迟 30 天，观察旧策略还会用多久。','I replayed six months of NYC TLC records and compared freezing, overwriting, pooling old and new data, and dated versions. Try delaying updates by 30 days.')],
   ]
   const lessons = [
     [
