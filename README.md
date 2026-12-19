@@ -2,6 +2,12 @@
 
 [**Portfolio**](https://mryakbuilds.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
 
+## What should an agent forget?
+
+[Explore selective forgetting](https://mryakbuilds.github.io/fieldnotes-ai/returns/conflict.html) · [Sources and experiments](https://github.com/MrYakBuilds/return-ops/blob/main/study/CONFLICT.md)
+
+Two cached releases say 15:00. The requested edition says 14:00. The lab compares ten historical IANA releases in 18 zones and replays 264 version-specific queries. The historical rules are real. Query scenarios were constructed for the experiment.
+
 ## How do old forecasts survive a rule change?
 
 [Explore versioned memory](https://mryakbuilds.github.io/fieldnotes-ai/returns/memory.html) · [Data, results and papers](https://github.com/MrYakBuilds/return-ops/blob/main/study/MEMORY.md)
