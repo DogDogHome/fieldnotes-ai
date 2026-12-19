@@ -1,0 +1,82 @@
+{
+  "slice": {
+    "report": {
+      "shared": 120,
+      "synthetic": true
+    },
+    "citations": [
+      "[split] Group images by subject before scoring on unseen subjects.",
+      "[scope] Keep synthetic results separate from patient outcomes."
+    ],
+    "decision": "resplit",
+    "trace": [
+      "inspect",
+      "resplit"
+    ]
+  },
+  "group": {
+    "report": {
+      "shared": 0,
+      "synthetic": true
+    },
+    "citations": [
+      "[scope] Keep synthetic results separate from patient outcomes."
+    ],
+    "decision": "review",
+    "trace": [
+      "inspect",
+      "review"
+    ]
+  },
+  "digits": {
+    "report": {
+      "loss_pp": 39.44,
+      "synthetic": false
+    },
+    "citations": [
+      "[shift] Test a fixed translation before claiming robustness."
+    ],
+    "decision": "review",
+    "trace": [
+      "inspect",
+      "review"
+    ]
+  },
+  "missing": {
+    "report": {},
+    "citations": [],
+    "decision": "review",
+    "trace": [
+      "inspect",
+      "review"
+    ]
+  },
+  "boundary": {
+    "report": {
+      "shared": 0,
+      "synthetic": false,
+      "loss_pp": 10
+    },
+    "citations": [
+      "[shift] Test a fixed translation before claiming robustness."
+    ],
+    "decision": "review",
+    "trace": [
+      "inspect",
+      "review"
+    ]
+  },
+  "control": {
+    "report": {
+      "shared": 0,
+      "synthetic": false,
+      "loss_pp": 9.9
+    },
+    "citations": [],
+    "decision": "draft",
+    "trace": [
+      "inspect",
+      "draft"
+    ]
+  }
+}

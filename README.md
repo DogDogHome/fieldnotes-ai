@@ -2,6 +2,12 @@
 
 [**Portfolio**](https://mryakbuilds.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
 
+## From classifiers to agents
+
+[Seven interactive lessons · 双语学习路线](https://mryakbuilds.github.io/fieldnotes-ai/learn/) · [Reproduce locally](labs/)
+
+Reverse a route, shift a digit, separate synthetic subjects and test a Transformer with and without position signals. Send the resulting metrics through LangChain and a LangGraph review workflow. These are December 2026 reproductions of study topics.
+
 ## Can an agent learn to review its own claims?
 
 [Prompt Lab](rsi/) runs a small frozen model as both evidence checker and prompt editor. Review five candidate edits, two rejected changes and every final prediction. On 24 authored holdout claims the seed answered 12 correctly, the adaptive loop 21 and a shuffled control 22. Two incorrect numbers passed the adaptive prompt. Five additional order trials yielded two wins, two ties and a loss. The result motivates stronger numeric checks. It does not establish a general benefit from self-improvement.
@@ -12,7 +18,7 @@
 
 [**Try Scout ↗**](https://23.95.192.150/scout/) · [中文项目说明](scout/README.zh-CN.md) · [个人博客](https://23.95.192.150/) · [System design](scout/README.md) · [Evaluation data](public/scout/scout-replay/)
 
-Scout is a bilingual research agent with two rounds of live search, a local multilingual vector database and claim-level review. Run it on the public site without providing a key. The initial view is a replay. Submit a new question to watch a live run.
+Scout is a bilingual research agent with two rounds of live search, a local multilingual vector database and claim-level review. The public demo offers a recorded run with sources and evaluation results. Live generation is currently paused.
 
 **核心项目**　Scout 先检索网页与论文，找出证据空缺，再重新规划查询。点开每条引用可以检查来源，追问时可复用上一轮向量索引。调研报告可以交给 Relay 规划下一步行动，人工审批后再导出。
 
