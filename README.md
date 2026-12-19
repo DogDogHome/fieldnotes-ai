@@ -2,6 +2,12 @@
 
 [**Portfolio**](https://mryakbuilds.github.io/fieldnotes-ai/) · [**Prompt Lab**](https://mryakbuilds.github.io/fieldnotes-ai/rsi/) · [**Industrial inspection**](https://mryakbuilds.github.io/fieldnotes-ai/inspection/) · [2026 H2 research notes](docs/research-2026-h2.md)
 
+## Return Ops
+
+[Inspect the work queue](https://mryakbuilds.github.io/fieldnotes-ai/returns/#desk) · [Local service and tests](https://github.com/MrYakBuilds/return-ops)
+
+Two claims compete for a single balance. Follow a CSV reconciliation, a scoped LangChain lookup and a supervised LangGraph review. Compare both snapshots of RT-108. The public site replays synthetic cases. The separate local API supports operator roles, version checks and audit records.
+
 ## From classifiers to agents
 
 [Ten interactive lessons · 双语学习路线](https://mryakbuilds.github.io/fieldnotes-ai/learn/) · [Reproduce locally](labs/)
